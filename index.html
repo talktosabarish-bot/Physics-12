@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#04101c">
+<title>Dr. Sabarish | NCERT 12th Physics 2027</title>
+<style>
+:root{
+  --bg:#04101c; --panel:#0b2134; --panel2:#102b42;
+  --teal:#16d6c2; --mint:#8df4df; --blue:#5aa9ff; --violet:#a78bfa; --gold:#ffd477;
+  --white:#f3f8fc; --muted:#9fb6c6; --line:rgba(141,244,223,.16);
+  --shadow:0 24px 60px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;color:var(--white);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(1200px 820px at 6% -12%, rgba(22,214,194,.20), transparent 62%),
+    radial-gradient(1000px 720px at 102% 4%, rgba(90,169,255,.18), transparent 62%),
+    radial-gradient(950px 900px at 50% 118%, rgba(167,139,250,.16), transparent 66%),
+    linear-gradient(160deg,#04101c 0%,#061a2b 46%,#04101c 100%);
+  background-attachment:fixed; overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(141,244,223,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(141,244,223,.045) 1px,transparent 1px);
+  background-size:66px 66px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 15%,transparent 78%);
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 15%,transparent 78%);
+}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;z-index:0}
+.orb.o1{width:420px;height:420px;left:-140px;top:-120px;background:rgba(22,214,194,.42);animation:float1 18s ease-in-out infinite}
+.orb.o2{width:480px;height:480px;right:-160px;top:18%;background:rgba(90,169,255,.34);animation:float2 22s ease-in-out infinite}
+.orb.o3{width:400px;height:400px;left:35%;bottom:-220px;background:rgba(167,139,250,.32);animation:float1 26s ease-in-out infinite reverse}
+@keyframes float1{50%{transform:translate3d(60px,50px,0) scale(1.12)}}
+@keyframes float2{50%{transform:translate3d(-70px,60px,0) scale(1.1)}}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.75}
+
+.wrap{position:relative;z-index:1;width:min(1120px,calc(100% - 36px));margin:auto;padding:34px 0 48px}
+
+.hero{
+  position:relative;overflow:hidden;
+  padding:38px clamp(22px,5vw,58px);
+  border:1px solid var(--line);border-radius:30px;
+  background:
+    linear-gradient(125deg,rgba(13,47,67,.92),rgba(8,29,48,.88)),
+    radial-gradient(600px 300px at 90% 0%,rgba(22,214,194,.14),transparent 70%);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+.hero-line{
+  position:absolute;left:0;right:0;top:0;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,#16d6c2,#5aa9ff,#a78bfa,#ffd477,transparent);
+  background-size:200% 100%;animation:slide 6s linear infinite;
+}
+@keyframes slide{to{background-position:200% 0}}
+.hero-mark{
+  position:absolute;right:2%;top:2%;font-size:clamp(80px,15vw,190px);font-weight:900;
+  letter-spacing:-.08em;line-height:1;pointer-events:none;user-select:none;
+  color:rgba(141,244,223,.045);
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;color:var(--mint);
+  font-size:11.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;
+  padding:8px 14px;border-radius:999px;
+  border:1px solid rgba(141,244,223,.25);
+  background:rgba(22,214,194,.07);
+}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 16px var(--teal);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.8)}}
+h1{
+  position:relative;margin:20px 0 10px;
+  font-size:clamp(30px,5.6vw,60px);line-height:1.03;letter-spacing:-.045em;font-weight:900;
+}
+h1 .grad{
+  background:linear-gradient(100deg,#8df4df,#16d6c2 30%,#5aa9ff 62%,#a78bfa 88%,#8df4df);
+  background-size:220% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 7s linear infinite;
+  filter:drop-shadow(0 0 26px rgba(22,214,194,.35));
+}
+@keyframes shine{to{background-position:220% center}}
+.subtitle{margin:0;color:var(--muted);font-size:clamp(13.5px,1.9vw,16.5px);line-height:1.65;max-width:56ch}
+.teacher{margin-top:26px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.teacher .avatar{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  font-weight:900;font-size:14px;letter-spacing:.02em;color:#04202b;
+  background:linear-gradient(140deg,#8df4df,#16d6c2 55%,#5aa9ff);
+  box-shadow:0 8px 26px rgba(22,214,194,.35);
+}
+.teacher strong{display:block;font-size:14.5px;letter-spacing:.06em}
+.teacher small{color:var(--muted);font-size:11.5px;letter-spacing:.04em}
+.pill{
+  border:1px solid rgba(255,212,119,.38);color:var(--gold);background:rgba(255,212,119,.09);
+  padding:8px 14px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.14em;
+  white-space:nowrap;
+}
+
+.toolbar{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:32px 2px 18px;flex-wrap:wrap}
+.section-title{font-size:18px;font-weight:800;letter-spacing:.01em}
+.section-title span{color:var(--teal)}
+.section-title small{display:block;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-top:4px}
+.search{position:relative;min-width:min(100%,280px);flex:0 1 340px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--mint);opacity:.8;pointer-events:none}
+.search input{
+  width:100%;padding:13px 15px 13px 42px;border-radius:14px;
+  border:1px solid var(--line);outline:none;
+  background:rgba(11,33,52,.86);color:var(--white);font-size:14px;font-family:inherit;
+  transition:border-color .25s,box-shadow .25s,background .25s;
+}
+.search input::placeholder{color:rgba(159,182,198,.65)}
+.search input:focus{border-color:var(--teal);background:rgba(13,40,60,.95);box-shadow:0 0 0 3px rgba(22,214,194,.13)}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.chapter{
+  --accent:var(--teal);
+  position:relative;display:flex;align-items:center;gap:15px;
+  min-height:106px;padding:17px;text-decoration:none;color:var(--white);
+  border:1px solid var(--line);border-radius:19px;
+  background:linear-gradient(145deg,rgba(16,43,66,.94),rgba(8,29,47,.94));
+  box-shadow:0 10px 26px rgba(0,0,0,.16);
+  transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s,background .28s;
+  overflow:hidden;
+}
+.chapter::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(140deg,var(--accent),rgba(255,255,255,.05) 55%,transparent);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .3s;pointer-events:none;
+}
+.chapter::after{
+  content:"";position:absolute;width:180px;height:180px;right:-70px;bottom:-90px;border-radius:50%;
+  background:var(--accent);filter:blur(60px);opacity:0;transition:opacity .35s;pointer-events:none;
+}
+.chapter:hover,.chapter:focus-visible{
+  transform:translateY(-5px);
+  background:linear-gradient(145deg,rgba(19,61,82,.97),rgba(9,34,53,.97));
+  box-shadow:0 20px 44px rgba(0,0,0,.34),0 0 0 1px color-mix(in srgb,var(--accent) 26%,transparent);
+  outline:none;
+}
+.chapter:hover::before,.chapter:focus-visible::before{opacity:1}
+.chapter:hover::after,.chapter:focus-visible::after{opacity:.16}
+.num{
+  flex:0 0 50px;width:50px;height:50px;display:grid;place-items:center;border-radius:15px;
+  color:var(--accent);font-weight:900;font-size:16px;letter-spacing:-.02em;
+  background:color-mix(in srgb,var(--accent) 13%,transparent);
+  border:1px solid color-mix(in srgb,var(--accent) 36%,transparent);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .28s;
+}
+.chapter:hover .num{transform:scale(1.07) rotate(-3deg)}
+.info{min-width:0;flex:1;position:relative;z-index:1}
+.info small{
+  display:block;color:var(--muted);font-size:9.5px;font-weight:800;
+  letter-spacing:.17em;text-transform:uppercase;margin-bottom:6px;
+}
+.info strong{display:block;font-size:14.5px;line-height:1.32;font-weight:750}
+.arrow{
+  position:relative;z-index:1;color:var(--accent);font-size:24px;line-height:1;
+  opacity:.65;transition:transform .28s,opacity .28s;
+}
+.chapter:hover .arrow{transform:translateX(5px);opacity:1}
+.chapter:nth-child(6n+1){--accent:#16d6c2}
+.chapter:nth-child(6n+2){--accent:#5aa9ff}
+.chapter:nth-child(6n+3){--accent:#ffd477}
+.chapter:nth-child(6n+4){--accent:#ff8fb1}
+.chapter:nth-child(6n+5){--accent:#a78bfa}
+.chapter:nth-child(6n+6){--accent:#7ee787}
+.chapter.mock-card{--accent:#ffd477}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.chapter.in{animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+
+.empty{
+  display:none;text-align:center;color:var(--muted);padding:48px 16px;
+  border:1px dashed rgba(141,244,223,.22);border-radius:20px;margin-top:16px;
+  background:rgba(11,33,52,.45);font-size:14px;
+}
+.empty b{display:block;color:var(--mint);font-size:16px;margin-bottom:6px}
+.footer{
+  margin-top:32px;padding:20px 4px;border-top:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  color:var(--muted);font-size:11.5px;letter-spacing:.08em;
+}
+.footer b{color:var(--mint);letter-spacing:.14em}
+
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+  .wrap{width:calc(100% - 22px);padding-top:14px}
+  .hero{padding:26px 20px;border-radius:24px}
+  .grid{grid-template-columns:1fr;gap:10px}
+  .chapter{min-height:88px;padding:14px;gap:13px}
+  .num{width:44px;height:44px;flex-basis:44px;border-radius:13px;font-size:14px}
+  .info strong{font-size:13.8px}
+  .toolbar{align-items:stretch;gap:12px}
+  .search{flex-basis:100%}
+  .teacher .pill{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
+
+#detail{margin-top:26px}
+.back{background:none;border:1px solid var(--line);color:var(--mint);padding:9px 16px;border-radius:999px;font:700 12px inherit;letter-spacing:.08em;cursor:pointer}
+#detail h2{margin:16px 0 4px;font-size:clamp(22px,4vw,34px);letter-spacing:-.03em}
+.qtabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.qtab{border:1px solid var(--line);background:rgba(11,33,52,.78);color:var(--muted);padding:9px 15px;border-radius:999px;font:700 12px inherit;cursor:pointer}
+.qtab.on{background:linear-gradient(120deg,#16d6c2,#5aa9ff);color:#04202b;border-color:transparent}
+.qcard{border:1px solid var(--line);background:rgba(11,33,52,.78);border-radius:20px;padding:18px 20px;margin-bottom:14px;line-height:1.7}
+.qcard b{color:var(--gold)}
+.opt{display:block;width:100%;text-align:left;margin-top:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--white);font:inherit;cursor:pointer}
+.opt.ok{border-color:#16d6c2;background:rgba(22,214,194,.18)}
+.opt.bad{border-color:#ff7a8a;background:rgba(255,122,138,.15)}
+.space{height:90px;margin-top:12px;border:1px dashed var(--line);border-radius:12px}
+.solbtn{margin-top:10px;background:none;border:1px solid var(--gold);color:var(--gold);padding:7px 14px;border-radius:999px;font:700 11px inherit;letter-spacing:.06em;cursor:pointer}
+.sol{margin-top:10px;padding:12px 14px;border-radius:12px;background:rgba(255,212,119,.08);border:1px solid rgba(255,212,119,.3);line-height:1.8;color:var(--white)}
+.case p{color:var(--mint);margin:0 0 8px}
+
+.mock-meta{color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin:0 0 16px}
+.mock-sec{margin:22px 0 10px;padding:8px 14px;border-radius:12px;background:rgba(22,214,194,.10);border:1px solid rgba(22,214,194,.28);color:var(--mint);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.mock-q{border:1px solid var(--line);background:rgba(11,33,52,.78);border-radius:20px;padding:18px 20px;margin-bottom:14px;line-height:1.7}
+.mock-q b{color:var(--gold)}
+.mock-score{margin-top:16px;padding:14px 18px;border-radius:14px;background:rgba(22,214,194,.12);border:1px solid rgba(22,214,194,.35);font-weight:700;color:var(--mint);display:none}
+
+.eq{display:inline-block;font-family:"Cambria Math","Times New Roman",serif;font-size:1.04em;line-height:1.6;padding:0 2px}
+.eqb{display:block;margin:8px 0;padding:10px 14px;border-radius:10px;background:rgba(90,169,255,.08);border-left:3px solid var(--blue);font-family:"Cambria Math","Times New Roman",serif;font-size:1.04em;line-height:1.8;overflow-x:auto}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.frac .top{border-bottom:1px solid var(--mint);padding:0 4px 2px}
+.frac .bot{padding:2px 4px 0}
+.sq{display:inline-block;vertical-align:middle}
+.sq::before{content:"√";margin-right:1px}
+.sq span{border-top:1px solid var(--mint);padding:0 3px}
+</style>
+</head>
+<body>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="orb o1" aria-hidden="true"></div>
+<div class="orb o2" aria-hidden="true"></div>
+<div class="orb o3" aria-hidden="true"></div>
+
+<main class="wrap">
+
+  <header class="hero">
+    <span class="hero-line" aria-hidden="true"></span>
+    <span class="hero-mark" aria-hidden="true">Φ</span>
+    <div class="eyebrow"><i class="dot"></i> NCERT • CLASS 12 PHYSICS</div>
+    <h1>NCERT <span class="grad">12th Physics</span><br>2027</h1>
+    <p class="subtitle">Chapter-wise NCERT 12th Physics class material (rationalised syllabus) • Properly formatted equations in every question &amp; solution • Full 70-mark Mock Test • Tap any chapter to open it.</p>
+    <div class="teacher">
+      <div class="avatar">DS</div>
+      <div>
+        <strong>DR. SABARISH</strong>
+        <small>Physics Learning Portal</small>
+      </div>
+      <span class="pill">NCERT 2027 EDITION</span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="section-title" id="sectionTitle">
+      12th Physics <span>14 Chapters + Mock Test</span>
+      <small>Tap a chapter to open</small>
+    </div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="M20 20l-3.5-3.5"></path>
+      </svg>
+      <input id="search" type="search" placeholder="Search a chapter..." aria-label="Search chapters">
+    </label>
+  </div>
+
+  <section class="grid chapter-set" id="chapters12" role="tabpanel" aria-label="12th Physics chapters">
+    <a class="chapter" href="#ph-12-1"><span class="num">01</span><span class="info"><small>Chapter 01</small><strong>Electric Charges and Fields</strong></span><span class="arrow">›</span></a>
+    <a class="chapter" href="#ph-12-2"><span class="num">02</span><span class="info"><small>Chapter 02</small><strong>Electrostatic Potential and Capacitance</strong></span><span class="arrow">›</span></a>
+    <a class="chapter" href="#ph-12-3"><span class="num">03</span><span class="info"><small>Chapter 03</small><strong>Current Electricity</strong></span><span class="arrow">›</span></a>
+    <a class="chapter" href="#ph-12-4"><span class="num">04</span><span class="info"><small>Chapter 04</small><strong>Moving Charges and Magnetism</strong></span><span class="arrow">›</span></a>
+    <a class="chapter" href="#ph-12-5"><span class="num">05</span><span class="info"><small>Chapter 05</small><strong>Magnetism and Matter</strong></span><span class="arrow">›</span></a>
+    <a class="chapter" href="#ph-12-6"><span class="num">06</span><span class="info"><small>Chapter 06</small><strong>Electromagnetic Induction</strong></span><span class="arrow">›</span></a>
+    <a class="chapter" href="#ph-12-7"><span class="num">07</span><span class="info"><small>Chapter 07</small><strong>Alternating Current</strong></span><span class="arrow">›</span></a>
+    <a class="chapter" href="#ph-12-8"><span class="num">08</span><span class="info"><small>Chapter 08</small><strong>Electromagnetic Waves</strong></span><span class="arrow">›</span></a>
+    <a class="chapter" href="#ph-12-9"><span class="num">09</span><span class="info"><small>Chapter 09</small><strong>Ray Optics and Optical Instruments</strong></span><span class="arrow">›</span></a>
+    <a class="chapter" href="#ph-12-10"><span class="num">10</span><span class="info"><small>Chapter 10</small><strong>Wave Optics</strong></span><span class="arrow">›</span></a>
+    <a class="chapter" href="#ph-12-11"><span class="num">11</span><span class="info"><small>Chapter 11</small><strong>Dual Nature of Radiation and Matter</strong></span><span class="arrow">›</span></a>
+    <a class="chapter" href="#ph-12-12"><span class="num">12</span><span class="info"><small>Chapter 12</small><strong>Atoms</strong></span><span class="arrow">›</span></a>
+    <a class="chapter" href="#ph-12-13"><span class="num">13</span><span class="info"><small>Chapter 13</small><strong>Nuclei</strong></span><span class="arrow">›</span></a>
+    <a class="chapter" href="#ph-12-14"><span class="num">14</span><span class="info"><small>Chapter 14</small><strong>Semiconductor Electronics</strong></span><span class="arrow">›</span></a>
+    <a class="chapter mock-card" href="#mock-test"><span class="num">✦</span><span class="info"><small>All Chapters</small><strong>Full Mock Test (70 Marks)</strong></span><span class="arrow">›</span></a>
+  </section>
+
+  <div class="empty" id="empty">
+    <b>No chapter found</b>
+    Try a different keyword.
+  </div>
+
+  <section id="detail" hidden>
+    <button class="back" type="button" id="back">‹ ALL CHAPTERS</button>
+    <h2 id="dTitle"></h2>
+    <div class="qtabs" id="qtabs"></div>
+    <div id="qbody"></div>
+  </section>
+
+  <footer class="footer">
+    <span><b>DR. SABARISH</b> · PHYSICS</span>
+    <span>NCERT 12TH PHYSICS 2027</span>
+  </footer>
+</main>
+
+<script>
+const search = document.getElementById('search');
+const set    = document.getElementById('chapters12');
+const empty  = document.getElementById('empty');
+
+function animateCards(){
+  const cards = [...set.querySelectorAll('.chapter')].filter(c => !c.hidden);
+  cards.forEach((card, i) => {
+    card.classList.remove('in');
+    card.style.animationDelay = (i * 28) + 'ms';
+    void card.offsetWidth;
+    card.classList.add('in');
+  });
+}
+function filterChapters(){
+  const q = search.value.trim().toLowerCase();
+  let shown = 0;
+  set.querySelectorAll('.chapter').forEach(card => {
+    const match = !q || card.textContent.toLowerCase().includes(q);
+    card.hidden = !match;
+    if (match) shown++;
+  });
+  empty.style.display = shown ? 'none' : 'block';
+}
+search.addEventListener('input', filterChapters);
+filterChapters();
+animateCards();
+
+/* ============================================================
+   CHAPTER QUESTION BANK — with formatted equations
+   ============================================================ */
+const Q=[
+/* 1 */{m:[
+  [`Three charges <span class="eq">q, −q</span> and <span class="eq">q₀</span> are placed as shown: <span class="eq">q</span> at <span class="eq">(a, 0)</span>, <span class="eq">−q</span> at <span class="eq">(0, a)</span>, and <span class="eq">q₀</span> at origin <span class="eq">O</span>. The magnitude of the net force on <span class="eq">q₀</span> is <span class="eq">(K = <span class="frac"><span class="top">1</span><span class="bot">4πε₀</span></span>)</span>:`,
+   ["0",`<span class="eq"><span class="frac"><span class="top">2Kqq₀</span><span class="bot">a²</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">√2 Kqq₀</span><span class="bot">a²</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">1</span><span class="bot">√2</span></span><span class="frac"><span class="top">Kqq₀</span><span class="bot">a²</span></span></span>`],2],
+  [`A charge <span class="eq">Q</span> is placed at the centre of a cube. The electric flux through one of its faces is:`,
+   [`<span class="eq"><span class="frac"><span class="top">Q</span><span class="bot">ε₀</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">Q</span><span class="bot">6ε₀</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">Q</span><span class="bot">8ε₀</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">Q</span><span class="bot">3ε₀</span></span></span>`],1],
+  [`Four charges <span class="eq">−q, −q, +q, +q</span> are placed at the corners of a square of side <span class="eq">2L</span>. The electric potential at point <span class="eq">A</span> midway between the two <span class="eq">+q</span> charges is:`,
+   [`<span class="eq"><span class="frac"><span class="top">1</span><span class="bot">4πε₀</span></span><span class="frac"><span class="top">2q</span><span class="bot">L</span></span>(1 − <span class="frac"><span class="top">1</span><span class="bot">√5</span></span>)</span>`,`<span class="eq"><span class="frac"><span class="top">1</span><span class="bot">4πε₀</span></span><span class="frac"><span class="top">2q</span><span class="bot">L</span></span>(1 + <span class="frac"><span class="top">1</span><span class="bot">√5</span></span>)</span>`,`<span class="eq"><span class="frac"><span class="top">1</span><span class="bot">4πε₀</span></span><span class="frac"><span class="top">q</span><span class="bot">2L</span></span>(1 − <span class="frac"><span class="top">1</span><span class="bot">√5</span></span>)</span>`,"zero"],0],
+  [`An electric dipole placed in a non-uniform electric field will experience:`,["only a force","only a torque","both force and torque","neither force nor torque"],2],
+  [`Let <span class="eq">N₁</span> be the number of electric field lines going out of a cube of side <span class="eq">a</span> enclosing a point charge <span class="eq">2q</span>, and <span class="eq">N₂</span> the number for a sphere of radius <span class="eq">a</span> enclosing <span class="eq">3q</span>. Then <span class="eq">N₁/N₂</span> is:`,
+   [`<span class="eq">1/π</span>`,"2/3","9/4","1"],1],
+  [`A charge <span class="eq">Q</span> is placed at the centre of the line joining two charges <span class="eq">q</span>. The system is in equilibrium if <span class="eq">Q</span> is:`,
+   [`<span class="eq">+q/3</span>`,`<span class="eq">−q/3</span>`,`<span class="eq">+q/4</span>`,`<span class="eq">−q/4</span>`],3],
+  [`An electric dipole of dipole moment <span class="eq">4×10⁻⁵ C·m</span> in a uniform field of <span class="eq">10⁻³ N/C</span> experiences a torque of <span class="eq">2×10⁻⁸ N·m</span>. The angle between dipole and field is:`,
+   ["30°","45°","60°","90°"],0],
+  [`If the net electric flux through a closed surface is zero, then:`,["No net charge is enclosed.","Uniform field exists inside.","Potential is constant inside.","Charge is present inside."],0],
+  [`Electric flux of an electric field <span class="eq">E⃗</span> through area <span class="eq">dA⃗</span> is:`,
+   [`<span class="eq">E⃗ × dA⃗</span>`,`<span class="eq">(E⃗ × dA⃗)/ε₀</span>`,`<span class="eq">E⃗ · dA⃗</span>`,`<span class="eq">(E⃗ · dA⃗)/ε₀</span>`],2],
+  [`If a charge is moved against the Coulomb force of an electric field, then:`,["field intensity increases","field intensity decreases","work is done by the field","work is done by the external source"],3]
+],
+t2:[
+  `State Coulomb's law in vector form.`,
+  `Define electric dipole moment. Give its SI unit and direction.`,
+  `Why can two electric field lines never intersect?`,
+  `What is the net flux through a closed surface enclosing an electric dipole? Give reason.`,
+  `Write two properties of electric charge.`
+],
+t3:[
+  `Derive the electric field at a point on the equatorial line of an electric dipole.`,
+  `Find the force between charges of <span class="eq">3 μC</span> and <span class="eq">4 μC</span> placed <span class="eq">10 cm</span> apart in vacuum.`,
+  `Using Gauss's law, derive the field due to a uniformly charged infinite plane sheet.`,
+  `State Gauss's law and use it to find the field due to a thin spherical shell at an outside point.`,
+  `Define electric flux and write its SI unit. Find the flux through a square of side <span class="eq">10 cm</span> in a field of <span class="eq">200 N/C</span> making <span class="eq">60°</span> with the normal.`
+],
+t5:[
+  `Find the electric field at an axial point and at an equatorial point due to an electric dipole.`,
+  `Derive the torque on a dipole in a uniform field and write its potential energy.`,
+  `Using Gauss's law, derive the field due to a uniformly charged thin spherical shell at points outside, on and inside it.`,
+  `Using Gauss's law, derive the field of an infinitely long line charge. Find <span class="eq">E</span> at <span class="eq">20 cm</span> if <span class="eq">λ = 2×10⁻⁷ C/m</span>.`,
+  `Using Gauss's law, obtain an expression for the electric field due to an infinitely long thin straight wire with uniform linear charge density <span class="eq">λ</span>. An electron revolves in a circle around it; find the kinetic energy of the electron in terms of <span class="eq">λ</span> and draw the graph of <span class="eq">KE</span> vs <span class="eq">λ</span>.`
+],
+c:[
+  `A point charge <span class="eq">q = 2 μC</span> is placed at the centre of a cube of side <span class="eq">10 cm</span>.`,
+  [`Find the total flux through the cube.`,`Find the flux through one face.`,`What happens to the total flux if the side is doubled?`,`A <span class="eq">−2 μC</span> charge is placed outside the cube. How does the total flux change?`,`Name the law you used and state it.`]
+]
+},
+/* 2 */{m:[
+  [`One volt is equal to`,["<span class='eq'>1 J C⁻¹</span>","<span class='eq'>1 C J⁻¹</span>","<span class='eq'>1 N C</span>","<span class='eq'>1 J m</span>"],0],
+  [`Potential at distance <span class="eq">r</span> from a point charge <span class="eq">q</span> is`,
+   [`<span class="eq"><span class="frac"><span class="top">kq</span><span class="bot">r²</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">kq</span><span class="bot">r</span></span></span>`,`<span class="eq">kqr</span>`,`<span class="eq"><span class="frac"><span class="top">kq²</span><span class="bot">r</span></span></span>`],1],
+  [`Work done in moving a charge along an equipotential surface is`,["maximum","zero","negative","infinite"],1],
+  [`Capacitance of a capacitor depends on`,["charge","potential","geometry and medium","current"],2],
+  [`<span class="eq">2 μF</span> and <span class="eq">3 μF</span> capacitors in parallel give`,["<span class='eq'>1.2 μF</span>","<span class='eq'>5 μF</span>","<span class='eq'>6 μF</span>","<span class='eq'>0.6 μF</span>"],1],
+  [`<span class="eq">2 μF</span> and <span class="eq">3 μF</span> capacitors in series give`,["<span class='eq'>1.2 μF</span>","<span class='eq'>5 μF</span>","<span class='eq'>6 μF</span>","<span class='eq'>1 μF</span>"],0],
+  [`A dielectric slab is inserted in a charged isolated capacitor. The potential difference`,["increases","decreases","is unchanged","becomes zero"],1],
+  [`Electric field inside a charged conductor is`,["zero","maximum","<span class='eq'>kq/r</span>","<span class='eq'>σ/ε₀</span>"],0],
+  [`Potential energy of two point charges <span class="eq">q₁, q₂</span> at distance <span class="eq">r</span> is`,
+   [`<span class="eq">kq₁q₂/r²</span>`,`<span class="eq">kq₁q₂/r</span>`,`<span class="eq">k(q₁ + q₂)/r</span>`,"zero"],1],
+  [`Potential on the equatorial line of a dipole is`,["maximum","zero","<span class='eq'>kp/r²</span>","infinite"],1]
+],
+t2:[
+  `Define capacitance and write its SI unit.`,
+  `What is dielectric polarisation?`,
+  `Write the relation between electric field and potential.`,
+  `What is the shape of equipotential surfaces for a point charge? Give reason.`,
+  `A <span class="eq">10 μF</span> capacitor is charged to <span class="eq">50 V</span>. Find the charge stored.`
+],
+t3:[
+  `Derive the potential due to a dipole at a point on its axial line.`,
+  `Derive the potential energy of a system of two point charges.`,
+  `Obtain the equivalent capacitance of three capacitors in series and in parallel.`,
+  `A parallel plate capacitor has area <span class="eq">0.01 m²</span> and separation <span class="eq">1 mm</span> in air. Find its capacitance and the charge at <span class="eq">100 V</span>.`,
+  `Explain why the electric field inside a conductor is zero and how electrostatic shielding works.`
+],
+t5:[
+  `Derive the capacitance of a parallel plate capacitor and the effect of a dielectric slab.`,
+  `Derive the potential energy of a dipole in a uniform electric field.`,
+  `Explain the behaviour of a conductor in an electrostatic field, including electrostatic shielding.`,
+  `A uniformly charged large plane sheet has charge density <span class="eq">σ = <span class="frac"><span class="top">1</span><span class="bot">18π</span></span> × 10⁻¹⁵ C/m²</span>. Find the electric field at a point <span class="eq">A</span> <span class="eq">50 cm</span> from the sheet. Three points <span class="eq">P, Q, R</span> are placed <span class="eq">50 cm</span> from the sheet on the right side. At which point does the field remain the same as at <span class="eq">A</span> and why?`,
+  `Two small identical conducting spheres carrying charges <span class="eq">10 μC</span> and <span class="eq">−20 μC</span> separated by distance <span class="eq">r</span> experience a force <span class="eq">F</span> each. They are brought in contact and then separated to distance <span class="eq">r/2</span>. Find the new force in terms of <span class="eq">F</span>.`
+],
+c:[
+  `Capacitors of <span class="eq">2 μF, 3 μF</span> and <span class="eq">6 μF</span> are connected in series across a <span class="eq">12 V</span> source.`,
+  [`Find the equivalent capacitance.`,`Find the charge on each capacitor.`,`Find the potential difference across the <span class="eq">6 μF</span> capacitor.`,`What is the charge on the <span class="eq">6 μF</span> capacitor if the combination is connected in parallel instead?`,`Find the equivalent capacitance in parallel.`]
+]
+},
+/* 3 */{m:[
+  [`If <span class="eq">n, e, τ, m</span> have their usual meanings, the resistance of a wire of length <span class="eq">l</span> and cross-sectional area <span class="eq">A</span> is:`,
+   [`<span class="eq"><span class="frac"><span class="top">ne²A</span><span class="bot">2mτl</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">ml</span><span class="bot">ne²τA</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">mτA</span><span class="bot">ne²l</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">neτA</span><span class="bot">2ml</span></span></span>`],1],
+  [`Which of these does not obey Ohm's law?`,["Metal wire at constant temperature","Semiconductor diode","Nichrome wire","Manganin wire"],1],
+  [`With rise in temperature, resistivity of a metal`,["increases","decreases","stays constant","first rises then falls"],0],
+  [`Kirchhoff's junction rule is based on conservation of`,["charge","energy","momentum","mass"],0],
+  [`Kirchhoff's loop rule is based on conservation of`,["charge","energy","momentum","mass"],1],
+  [`Equivalent resistance of two resistors <span class="eq">R₁</span> and <span class="eq">R₂</span> in parallel is`,
+   [`<span class="eq">R₁ + R₂</span>`,`<span class="eq"><span class="frac"><span class="top">R₁R₂</span><span class="bot">R₁ + R₂</span></span></span>`,`<span class="eq">R₁R₂</span>`,`<span class="eq"><span class="frac"><span class="top">R₁ + R₂</span><span class="bot">R₁R₂</span></span></span>`],1],
+  [`The internal resistance of a cell depends on`,["emf","electrode separation and area","external resistance","current drawn"],1],
+  [`A wire of resistance <span class="eq">R</span> is stretched to double its length. Its new resistance is`,["<span class='eq'>2R</span>","<span class='eq'>R/2</span>","<span class='eq'>4R</span>","<span class='eq'>R/4</span>"],2],
+  [`Two electric heaters of ratings <span class="eq">P₁</span> and <span class="eq">P₂</span> at voltage <span class="eq">V</span> are connected in series across <span class="eq">V</span>. The power consumed is:`,
+   [`<span class="eq">P₁ + P₂</span>`,`<span class="eq"><span class="frac"><span class="top">P₁P₂</span><span class="bot">P₁ + P₂</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">P₁ + P₂</span><span class="bot">2</span></span></span>`,`<span class="eq">P₁ − P₂</span>`],1],
+  [`The drift velocity of electrons in a conductor is of the order of`,["<span class='eq'>10⁶ m/s</span>","<span class='eq'>10⁻⁴ m/s</span>","<span class='eq'>10² m/s</span>","<span class='eq'>10⁻¹⁰ m/s</span>"],1]
+],
+t2:[
+  `Define drift velocity and mobility.`,
+  `State Ohm's law and write its conditions.`,
+  `What is the significance of the internal resistance of a cell?`,
+  `Two electric heaters of ratings <span class="eq">P₁</span> and <span class="eq">P₂</span> at voltage <span class="eq">V</span> are connected in series to a DC source <span class="eq">V</span>. Find the power consumed by the combination. Will they consume the same power if connected in parallel across the same source?`,
+  `Two resistors of <span class="eq">4 Ω</span> and <span class="eq">6 Ω</span> are connected in parallel across a <span class="eq">12 V</span> battery. Find the total current.`
+],
+t3:[
+  `State Kirchhoff's rules and use them to derive the balance condition of a Wheatstone bridge.`,
+  `A cell of emf <span class="eq">1.5 V</span> and internal resistance <span class="eq">0.5 Ω</span> is connected to a <span class="eq">2.5 Ω</span> resistor. Find the current and terminal voltage.`,
+  `Explain the term drift velocity of electrons in a conductor. Hence obtain the expression for the current through a conductor in terms of drift velocity.`,
+  `A wire of resistance <span class="eq">10 Ω</span> is cut into two equal halves and both are connected in parallel. Find the equivalent resistance.`,
+  `Two cells of emf <span class="eq">E₁</span> and <span class="eq">E₂</span> with internal resistances <span class="eq">r₁</span> and <span class="eq">r₂</span> are connected in parallel. Derive the expression for the equivalent emf and equivalent internal resistance.`
+],
+t5:[
+  `State the two Kirchhoff's rules used in the analysis of electric circuits and explain them. Derive the equation for the balanced state in a Wheatstone bridge using Kirchhoff's laws.`,
+  `Explain the term drift velocity of electrons in a conductor. Hence obtain the expression for the current through a conductor in terms of drift velocity.`,
+  `Two cells of emfs <span class="eq">E₁</span> and <span class="eq">E₂</span> and internal resistances <span class="eq">r₁</span> and <span class="eq">r₂</span> are connected in parallel. Deduce expressions for (a) equivalent emf, (b) equivalent internal resistance, (c) potential difference between the terminals.`,
+  `A potential difference of <span class="eq">6 V</span> is applied across a <span class="eq">12 Ω</span> resistor. Find the current and power dissipated. If immersed in <span class="eq">200 g</span> of water, find the time to raise its temperature by <span class="eq">10°C</span>. <span class="eq">(c = 4200 J/kg°C)</span>`,
+  `In the network shown, find the current in branch <span class="eq">BM</span>. (Use Kirchhoff's laws with the given emfs <span class="eq">10E</span> and <span class="eq">6E</span> and resistances <span class="eq">3R, 4R, 2R, R</span>.)`
+],
+c:[
+  `A cell of emf <span class="eq">1.5 V</span> and internal resistance <span class="eq">0.5 Ω</span> is connected to a <span class="eq">2.5 Ω</span> resistor.`,
+  [`Find the current in the circuit.`,`Find the terminal voltage of the cell.`,`Find the power dissipated in the external resistor.`,`Find the power lost inside the cell.`,`What happens to the terminal voltage if the external resistance is increased?`]
+]
+},
+/* 4 */{m:[
+  [`A current of <span class="eq">10 A</span> is flowing from east to west in a long straight wire on a horizontal table. The magnetic field at a distance of <span class="eq">10 cm</span> due north on the table is:`,
+   [`<span class="eq">2×10⁻⁵ T</span>, downwards`,`<span class="eq">2×10⁻⁵ T</span>, upwards`,`<span class="eq">4×10⁻⁵ T</span>, downwards`,`<span class="eq">4×10⁻⁵ T</span>, upwards`],1],
+  [`Force on a charge moving parallel to a magnetic field is`,
+   [`<span class="eq">qvB</span>`,"zero",`<span class="eq">qv/B</span>`,"maximum"],1],
+  [`Field at the centre of a circular loop of radius <span class="eq">R</span> carrying current <span class="eq">I</span> is`,
+   [`<span class="eq"><span class="frac"><span class="top">μ₀I</span><span class="bot">2πR</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">μ₀I</span><span class="bot">2R</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">μ₀I</span><span class="bot">4R</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">2μ₀I</span><span class="bot">R</span></span></span>`],1],
+  [`On increasing the current sensitivity of a galvanometer by increasing the number of turns, voltage sensitivity may not increase because:`,["resistance of the coil increases","magnetic field decreases","torque decreases","area decreases"],0],
+  [`The SI unit of magnetic field is`,["tesla","weber","henry","ohm"],0],
+  [`A charged particle moves in a uniform magnetic field with velocity perpendicular to the field. Its path is`,["straight line","circle","parabola","ellipse"],1],
+  [`Two parallel wires carrying current in the same direction`,["attract each other","repel each other","do not interact","experience a torque"],0],
+  [`A galvanometer can be converted into an ammeter by connecting a`,["high resistance in series","low resistance in parallel","high resistance in parallel","low resistance in series"],1],
+  [`The magnetic field inside a long solenoid is`,
+   ["zero",`<span class="eq">μ₀nI</span>`,`<span class="eq"><span class="frac"><span class="top">μ₀I</span><span class="bot">2πr</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">μ₀I</span><span class="bot">2R</span></span></span>`],1],
+  [`The torque on a current loop in a uniform magnetic field is maximum when the plane of the loop is`,["parallel to the field","perpendicular to the field","at 45° to the field","at 0° to the field"],1]
+],
+t2:[
+  `State the Biot–Savart law in vector form.`,
+  `Write the expression for the force on a charge moving in a magnetic field.`,
+  `Define the ampere in terms of the force between two parallel current-carrying wires.`,
+  `A galvanometer has resistance <span class="eq">50 Ω</span> and full-scale current <span class="eq">5 mA</span>. Find the shunt needed to convert it into a <span class="eq">0–1 A</span> ammeter.`,
+  `Why does a moving coil galvanometer have a radial magnetic field?`
+],
+t3:[
+  `Derive the force per unit length between two long parallel current-carrying wires and define the ampere.`,
+  `Derive the expression for the magnetic field on the axis of a circular current loop.`,
+  `A galvanometer has resistance <span class="eq">50 Ω</span> and full-scale current <span class="eq">5 mA</span>. Find the series resistance needed to make it a <span class="eq">0–10 V</span> voltmeter.`,
+  `Explain the working of a moving coil galvanometer and define its current sensitivity.`,
+  `An electron moves with speed <span class="eq">2×10⁶ m/s</span> in a magnetic field of <span class="eq">0.5 T</span> perpendicular to its velocity. Find the radius of its circular path and its period.`
+],
+t5:[
+  `Derive the expression for the magnetic field on the axis of a circular current loop.`,
+  `Derive the force per unit length between two long parallel current-carrying wires and define the ampere.`,
+  `State and explain Ampere's circuital law. Use it to find the magnetic field inside a long solenoid and a toroid.`,
+  `A galvanometer has resistance <span class="eq">50 Ω</span> and full-scale current <span class="eq">5 mA</span>. Find the shunt needed to convert it into a <span class="eq">0–1 A</span> ammeter and the series resistance needed to make it a <span class="eq">0–10 V</span> voltmeter.`,
+  `Explain the motion of a charged particle in a uniform magnetic field and derive the expression for the radius of its circular path and the period of revolution.`
+],
+c:[
+  `A galvanometer has resistance <span class="eq">50 Ω</span> and full-scale current <span class="eq">5 mA</span>.`,
+  [`Find the shunt needed to convert it into a <span class="eq">0–1 A</span> ammeter.`,`Find the series resistance needed to make it a <span class="eq">0–10 V</span> voltmeter.`,`What is the resistance of the ammeter?`,`What is the resistance of the voltmeter?`,`Why is a low resistance used in parallel for an ammeter?`]
+]
+},
+/* 5 */{m:[
+  [`Susceptibility of a diamagnetic substance is`,["small positive","small negative","large positive","zero"],1],
+  [`SI unit of magnetic moment is`,["<span class='eq'>A m²</span>","<span class='eq'>A m⁻¹</span>","<span class='eq'>T m</span>","<span class='eq'>N A⁻¹</span>"],0],
+  [`The angle of dip at the magnetic equator is`,["90°","0°","45°","60°"],1],
+  [`The horizontal component of Earth's magnetic field is zero at`,["magnetic equator","magnetic poles","everywhere","45° latitude"],1],
+  [`Relative permeability of a ferromagnetic material is`,["slightly greater than 1","slightly less than 1","much greater than 1","equal to 1"],2],
+  [`A bar magnet is cut into two equal halves along its length. Each half has`,["same pole strength","half pole strength","double pole strength","zero pole strength"],0],
+  [`The magnetic susceptibility of a superconductor is`,["+1","−1","0","infinite"],1],
+  [`The torque on a bar magnet in a uniform magnetic field is zero when the magnet is`,["perpendicular to the field","parallel to the field","at 45° to the field","at 60° to the field"],1],
+  [`The SI unit of magnetic flux is`,["tesla","weber","henry","ohm"],1],
+  [`Which of the following is a ferromagnetic material?`,["Bismuth","Aluminium","Iron","Copper"],2]
+],
+t2:[
+  `Differentiate between magnetic declination and angle of dip.`,
+  `Define magnetic susceptibility and relative permeability.`,
+  `Why does a diamagnetic substance move from stronger to weaker parts of a magnetic field?`,
+  `What are ferromagnetic materials? Give an example.`,
+  `At a place, the horizontal component of Earth's field is <span class="eq">0.4 G</span> and the angle of dip is <span class="eq">60°</span>. Find the total magnetic field.`
+],
+t3:[
+  `Distinguish dia-, para- and ferromagnetic materials on susceptibility, relative permeability and effect of temperature.`,
+  `Derive the torque on a bar magnet in a uniform field and its potential energy. Give the orientations of stable and unstable equilibrium.`,
+  `At a place, the horizontal component of Earth's field is <span class="eq">0.4 G</span> and the angle of dip is <span class="eq">60°</span>. Find the total magnetic field and the vertical component.`,
+  `Explain ferromagnetism with the help of suitable diagrams using the concept of magnetic domains.`,
+  `A short bar magnet of magnetic moment <span class="eq">0.4 J/T</span> is placed in a uniform magnetic field of <span class="eq">0.16 T</span>. Find the torque when the magnet is at <span class="eq">30°</span> to the field.`
+],
+t5:[
+  `Derive the torque on a bar magnet in a uniform field and its potential energy. Give the orientations of stable and unstable equilibrium.`,
+  `Explain the elements of Earth's magnetic field: declination, dip and horizontal component. Draw a diagram.`,
+  `Distinguish between dia-, para- and ferromagnetic materials with suitable examples and diagrams.`,
+  `What are ferromagnetic materials? Explain ferromagnetism with the help of suitable diagrams, using the concept of magnetic domain.`,
+  `A short bar magnet produces a magnetic field of <span class="eq">0.4 G</span> at a point on its axis at a distance of <span class="eq">20 cm</span>. Find the magnetic moment of the magnet.`
+],
+c:[
+  `At a place, the horizontal component of Earth's field is <span class="eq">0.4 G</span> and the angle of dip is <span class="eq">60°</span>.`,
+  [`Find the total magnetic field.`,`Find the vertical component.`,`What is the angle of dip at the magnetic equator?`,`What is the horizontal component at the magnetic poles?`,`Name the instrument used to measure the angle of dip.`]
+]
+},
+/* 6 */{m:[
+  [`If the number of turns in a solenoid becomes doubled, its self-inductance will become:`,["double","halved","four times","unchanged"],2],
+  [`Lenz's law is a consequence of conservation of`,["charge","energy","momentum","mass"],1],
+  [`SI unit of self-inductance is`,["weber","henry","tesla","farad"],1],
+  [`emf induced in a rod of length <span class="eq">l</span> moving with speed <span class="eq">v</span> perpendicular to <span class="eq">B</span> is`,
+   [`<span class="eq">Bl/v</span>`,`<span class="eq">Blv</span>`,`<span class="eq">Bv/l</span>`,`<span class="eq">Blv²</span>`],1],
+  [`The mutual inductance of two coils depends on`,["current in the coils","relative orientation and number of turns","resistance of the coils","voltage applied"],1],
+  [`The unit of magnetic flux is`,["tesla","weber","henry","farad"],1],
+  [`A coil of <span class="eq">100</span> turns has a flux change of <span class="eq">0.02 Wb</span> in <span class="eq">0.1 s</span>. The induced emf is`,["2 V","20 V","200 V","0.2 V"],1],
+  [`The self-inductance of a long solenoid is proportional to`,["<span class='eq'>N</span>","<span class='eq'>N²</span>","<span class='eq'>1/N</span>","<span class='eq'>1/N²</span>"],1],
+  [`The direction of induced current is given by`,["Fleming's left-hand rule","Lenz's law","Ampere's law","Biot–Savart law"],1],
+  [`Two coils have self-inductances <span class="eq">5 mH</span> and <span class="eq">1 mH</span>. The current in both increases at the same constant rate and the power supplied is the same. The ratio of induced voltages is:`,["1 : 5","5 : 1","1 : 25","25 : 1"],1]
+],
+t2:[
+  `State Faraday's laws of electromagnetic induction.`,
+  `State Lenz's law and explain its significance.`,
+  `Define self-inductance and write its SI unit.`,
+  `Define mutual inductance and write its SI unit.`,
+  `A <span class="eq">100</span>-turn coil of area <span class="eq">0.02 m²</span> has a uniform field of <span class="eq">0.5 T</span> perpendicular to it, which falls to zero in <span class="eq">0.1 s</span>. Find the induced emf.`
+],
+t3:[
+  `Derive the motional emf in a rod moving in a uniform magnetic field.`,
+  `Derive the expression for the self-inductance of a long solenoid.`,
+  `Two coils having self-inductances <span class="eq">L₁ = 5 mH</span> and <span class="eq">L₂ = 1 mH</span> carry currents increasing at the same constant rate and the power supplied to the coils is the same. Find the ratio of (i) induced voltages, (ii) currents, (iii) energy stored.`,
+  `Explain the phenomenon of mutual induction and derive the expression for mutual inductance between two coaxial solenoids.`,
+  `A metallic rod of length <span class="eq">1 m</span> moves with a speed of <span class="eq">5 m/s</span> perpendicular to a magnetic field of <span class="eq">0.2 T</span>. Find the emf induced.`
+],
+t5:[
+  `Derive the self-inductance of a long solenoid and the energy stored in an inductor.`,
+  `Derive the motional emf in a rod moving in a uniform magnetic field. Discuss the case when the rod moves at an angle <span class="eq">θ</span>.`,
+  `State Faraday's laws and Lenz's law. Derive the expression for the emf induced in a coil rotating in a uniform magnetic field.`,
+  `Explain the working of an AC generator with a neat diagram and derive the expression for the instantaneous emf.`,
+  `A coil of resistance <span class="eq">10 Ω</span> and inductance <span class="eq">0.5 H</span> is connected to a <span class="eq">6 V</span> battery. Find the time constant and the maximum current.`
+],
+c:[
+  `A <span class="eq">100</span>-turn coil of area <span class="eq">0.02 m²</span> has a uniform field of <span class="eq">0.5 T</span> perpendicular to it, which falls to zero in <span class="eq">0.1 s</span>.`,
+  [`Find the induced emf.`,`If the coil resistance is <span class="eq">5 Ω</span>, find the induced current.`,`Find the induced charge.`,`What is the direction of the induced current?`,`Name the law that gives the direction.`]
+]
+},
+/* 7 */{m:[
+  [`The impedance of a series L-C-R circuit is:`,
+   [`<span class="eq">R + X<sub>L</sub> + X<sub>C</sub></span>`,`<span class="eq">√(1/X<sub>C</sub>² + 1/X<sub>L</sub>² + R²)</span>`,`<span class="eq">√(X<sub>L</sub>² − X<sub>C</sub>² + R²)</span>`,`<span class="eq">√(R² + (X<sub>L</sub> − X<sub>C</sub>)²)</span>`],3],
+  [`rms value of an AC with peak value <span class="eq">I₀</span> is`,
+   [`<span class="eq">I₀/√2</span>`,`<span class="eq">I₀√2</span>`,`<span class="eq">I₀/2</span>`,`<span class="eq">I₀</span>`],0],
+  [`At resonance in a series LCR circuit, impedance equals`,["<span class='eq'>R</span>","zero","<span class='eq'>ωL</span>","infinity"],0],
+  [`Power factor of a pure inductor circuit is`,["1","0","0.5","∞"],1],
+  [`The average power consumed in a purely capacitive AC circuit is`,
+   ["zero","maximum",`<span class="eq">V<sub>rms</sub>×I<sub>rms</sub></span>`,`<span class="eq">V<sub>rms</sub>×I<sub>rms</sub>/√2</span>`],0],
+  [`The resonant frequency of a series LCR circuit is`,
+   [`<span class="eq">1/√(LC)</span>`,`<span class="eq">√(LC)</span>`,`<span class="eq">2π√(LC)</span>`,`<span class="eq">1/(2π√(LC))</span>`],3],
+  [`In a series LCR circuit at resonance, the current is`,["maximum","minimum","zero","infinity"],0],
+  [`A choke coil is used to`,["increase current","reduce current with little power loss","increase voltage","rectify current"],1],
+  [`The peak value of an AC voltage of rms value <span class="eq">220 V</span> is`,["220 V","311 V","110 V","440 V"],1],
+  [`When an alternating voltage of <span class="eq">220 V</span> is applied across a device <span class="eq">X</span>, a current of <span class="eq">0.25 A</span> flows which lags behind the voltage by <span class="eq">π/2 rad</span>. The device <span class="eq">X</span> is:`,["a pure resistor","a pure inductor","a pure capacitor","a transformer"],1]
+],
+t2:[
+  `Define the quality factor of a series LCR circuit.`,
+  `Define rms value of alternating current.`,
+  `What is the power factor of an AC circuit?`,
+  `Why is a choke coil preferred over a resistor to reduce current in an AC circuit?`,
+  `A series circuit has <span class="eq">R = 30 Ω, X<sub>L</sub> = 50 Ω, X<sub>C</sub> = 10 Ω</span> across a <span class="eq">100 V rms</span> source. Find the impedance.`
+],
+t3:[
+  `Show that the average power over a cycle in a pure inductor is zero.`,
+  `Using a phasor diagram, derive the impedance of a series LCR circuit and the resonance condition.`,
+  `A series circuit has <span class="eq">R = 30 Ω, X<sub>L</sub> = 50 Ω, X<sub>C</sub> = 10 Ω</span> across a <span class="eq">100 V rms</span> source. Find the impedance and the average power consumed.`,
+  `Derive the expression for the resonant frequency of a series LCR circuit.`,
+  `When an AC voltage of <span class="eq">220 V</span> is applied across device <span class="eq">X</span>, a current of <span class="eq">0.25 A</span> flows lagging by <span class="eq">π/2 rad</span>. If the same voltage is applied across device <span class="eq">Y</span>, the same current flows but in phase. Name <span class="eq">X</span> and <span class="eq">Y</span> and find the current when <span class="eq">X</span> and <span class="eq">Y</span> are connected in series across the same voltage.`
+],
+t5:[
+  `Draw graphs showing the variation of inductive reactance and capacitive reactance with frequency of the applied AC source. Draw the phasor diagram for a series L-R-C circuit connected to an AC source. When <span class="eq">220 V</span> is applied across device <span class="eq">X</span>, <span class="eq">0.25 A</span> flows lagging by <span class="eq">π/2 rad</span>; for device <span class="eq">Y</span> the same current flows in phase. Name <span class="eq">X</span> and <span class="eq">Y</span> and calculate the current when the same voltage is applied across the series combination of <span class="eq">X</span> and <span class="eq">Y</span>.`,
+  `A series L-C-R circuit is connected to an AC source. Using the phasor diagram, derive the expression for the impedance of the circuit. Plot a graph showing the variation of current with frequency for two different resistances <span class="eq">R₁</span> and <span class="eq">R₂ (R₁ &lt; R₂)</span> at resonance.`,
+  `Show that the average power over a cycle in a pure inductor is zero. Also derive the expression for average power in an AC circuit.`,
+  `Derive the expression for the current in a series LCR circuit when connected to an AC source. Discuss the condition for resonance.`,
+  `A series LCR circuit with <span class="eq">R = 20 Ω, L = 0.1 H, C = 10 μF</span> is connected to a <span class="eq">100 V, 50 Hz</span> AC source. Find the impedance, current and power factor.`
+],
+c:[
+  `A series circuit has <span class="eq">R = 30 Ω, X<sub>L</sub> = 50 Ω, X<sub>C</sub> = 10 Ω</span> across a <span class="eq">100 V rms</span> source.`,
+  [`Find the impedance.`,`Find the average power consumed.`,`Find the power factor.`,`Find the current in the circuit.`,`What happens to the current if the frequency is adjusted so that <span class="eq">X<sub>L</sub> = X<sub>C</sub></span>?`]
+]
+},
+/* 8 */{m:[
+  [`Total energy density of electromagnetic waves in vacuum is given by:`,
+   [`<span class="eq">½·E²/ε₀ + B²/2μ₀</span>`,`<span class="eq">½ε₀E² + ½μ₀B²</span>`,`<span class="eq">(E² + B²)/c</span>`,`<span class="eq">½ε₀E² + B²/2μ₀</span>`],3],
+  [`Electromagnetic waves are`,["longitudinal","transverse","both","neither"],1],
+  [`Which has the highest frequency?`,["γ-rays","X-rays","Ultraviolet","Microwaves"],0],
+  [`Displacement current arises due to`,["time-varying electric field","moving charges","static charges","steady magnetic field"],0],
+  [`The speed of EM waves in vacuum is`,["<span class='eq'>3×10⁸ m/s</span>","<span class='eq'>3×10⁶ m/s</span>","<span class='eq'>3×10¹⁰ m/s</span>","<span class='eq'>3×10⁴ m/s</span>"],0],
+  [`The electric and magnetic fields in an EM wave are`,["parallel to each other","perpendicular to each other","at 45°","zero"],1],
+  [`Which of the following is not an EM wave?`,["X-rays","γ-rays","Sound waves","Microwaves"],2],
+  [`The ratio of the amplitudes <span class="eq">E₀/B₀</span> in vacuum is`,["<span class='eq'>c</span>","<span class='eq'>1/c</span>","<span class='eq'>c²</span>","1"],0],
+  [`The displacement current was introduced by`,["Faraday","Maxwell","Ampere","Hertz"],1],
+  [`The wavelength of an EM wave of frequency <span class="eq">100 MHz</span> is`,["3 m","30 m","0.3 m","300 m"],0]
+],
+t2:[
+  `What is displacement current? Write its expression.`,
+  `Write three properties of EM waves.`,
+  `Show that <span class="eq">c = 1/√(μ₀ε₀)</span>.`,
+  `What is the source of an electromagnetic wave?`,
+  `A plane EM wave in vacuum has <span class="eq">E₀ = 60 V/m</span> and wavelength <span class="eq">3 m</span>. Find the amplitude <span class="eq">B₀</span> of the magnetic field.`
+],
+t3:[
+  `Write three properties of EM waves and show <span class="eq">c = 1/√(μ₀ε₀)</span>.`,
+  `State the four Maxwell equations and give the physical meaning of each.`,
+  `A plane EM wave in vacuum has <span class="eq">E₀ = 60 V/m</span> and wavelength <span class="eq">3 m</span>. Find the amplitude <span class="eq">B₀</span> and the frequency of the wave.`,
+  `Describe the displacement current and explain its role in Maxwell's equations.`,
+  `Explain the electromagnetic spectrum with the help of a diagram.`
+],
+t5:[
+  `State the four Maxwell equations and give the physical meaning of each.`,
+  `Explain the production and propagation of electromagnetic waves using a diagram.`,
+  `Describe the electromagnetic spectrum. Give two applications of each region.`,
+  `Using Maxwell's equations, derive the expression for the speed of electromagnetic waves in vacuum.`,
+  `A plane EM wave has an electric field <span class="eq">E = 50 sin(kx − ωt) V/m</span>. Find the magnetic field, the frequency and the wavelength.`
+],
+c:[
+  `A plane EM wave in vacuum has <span class="eq">E₀ = 60 V/m</span> and wavelength <span class="eq">3 m</span>.`,
+  [`Find the amplitude <span class="eq">B₀</span> of the magnetic field.`,`Find the frequency of the wave.`,`Find the period of the wave.`,`What is the direction of the magnetic field if the wave travels along <span class="eq">+x</span> and <span class="eq">E</span> is along <span class="eq">+y</span>?`,`Name the scientist who predicted the existence of EM waves.`]
+]
+},
+/* 9 */{m:[
+  [`A ray of light incident along the normal to a plane mirror retraces its path after reflection. Reason: a ray along the normal has angle of incidence <span class="eq">π/2</span>. (Assertion–Reason)`,
+   ["Both true, R explains A","Both true, R does not explain A","A true, R false","A false, R true"],2],
+  [`Focal length of a spherical mirror of radius <span class="eq">R</span> is`,
+   ["<span class='eq'>R</span>","<span class='eq'>R/2</span>","<span class='eq'>2R</span>","<span class='eq'>R/4</span>"],1],
+  [`Total internal reflection occurs when light travels`,["rarer to denser","denser to rarer at angle above critical","denser to rarer at angle below critical","along the normal"],1],
+  [`Power of a lens of focal length <span class="eq">50 cm</span> is`,["0.5 D","2 D","5 D","20 D"],1],
+  [`The critical angle for a medium of refractive index <span class="eq">1.5</span> is approximately`,["30°","42°","60°","90°"],1],
+  [`A convex lens is immersed in water. Its focal length`,["increases","decreases","remains the same","becomes zero"],0],
+  [`Two thin lenses in contact have combined focal length <span class="eq">80 cm</span>. If one lens has <span class="eq">f = 20 cm</span>, the other has focal length:`,["<span class='eq'>−26.7 cm</span>","<span class='eq'>60 cm</span>","<span class='eq'>80 cm</span>","<span class='eq'>30 cm</span>"],0],
+  [`A spherical air bubble embedded in glass behaves like a`,["converging lens","diverging lens","mirror","thin plane sheet of glass"],1],
+  [`The magnification of an image by a convex lens is positive only when the object is placed`,["at <span class='eq'>F</span>","between <span class='eq'>F</span> and <span class='eq'>2F</span>","at <span class='eq'>2F</span>","between <span class='eq'>F</span> and optical centre"],3],
+  [`The power of a concave lens of focal length <span class="eq">20 cm</span> is`,["+5 D","−5 D","+2 D","−2 D"],1]
+],
+t2:[
+  `State the lens maker's formula.`,
+  `Define total internal reflection and critical angle.`,
+  `Why is the sun visible before it actually rises above the horizon?`,
+  `A concave mirror has a focal length of <span class="eq">10 cm</span>. Where should an object be placed to get a real, inverted image of the same size?`,
+  `A ray of light is incident normally on one face of an equilateral glass prism of refractive index <span class="eq">μ</span>. When the prism is completely immersed in a transparent medium, the emergent ray just grazes the adjacent face. Find the refractive index of the medium.`
+],
+t3:[
+  `Derive <span class="eq">n = sin[(A + δ<sub>m</sub>)/2] / sin(A/2)</span> for a prism.`,
+  `Derive the relation <span class="eq">n₂/v − n₁/u = (n₂ − n₁)/R</span> for refraction at a convex spherical surface.`,
+  `An object is placed <span class="eq">30 cm</span> from a convex lens of focal length <span class="eq">20 cm</span>. Find the image distance, magnification and nature of the image.`,
+  `Explain total internal reflection with a neat diagram. Give two applications.`,
+  `A compound microscope has an objective of focal length <span class="eq">1 cm</span> and an eyepiece of focal length <span class="eq">2.5 cm</span>. An object is placed <span class="eq">1.2 cm</span> from the objective for normal adjustment. Find the angular magnification and the tube length.`
+],
+t5:[
+  `Derive the relation <span class="eq">n₂/v − n₁/u = (n₂ − n₁)/R</span> for refraction at a convex spherical surface.`,
+  `Derive <span class="eq">n = sin[(A + δ<sub>m</sub>)/2] / sin(A/2)</span> for a prism.`,
+  `Draw a ray diagram to show image formation by a compound microscope. Derive the expression for its magnifying power.`,
+  `Draw a ray diagram to show image formation by an astronomical telescope. Derive its magnifying power and length when the final image is formed at infinity.`,
+  `A ray of light is incident on a prism of angle <span class="eq">60°</span> and undergoes minimum deviation of <span class="eq">30°</span>. Find the refractive index of the prism. If the prism is immersed in water <span class="eq">(n = 4/3)</span>, how does the deviation change?`
+],
+c:[
+  `An object is placed <span class="eq">30 cm</span> from a convex lens of focal length <span class="eq">20 cm</span>.`,
+  [`Find the image distance.`,`Find the nature of the image.`,`Find the magnification.`,`What happens if the object is placed at <span class="eq">10 cm</span> from the lens?`,`Draw the ray diagram.`]
+]
+},
+/* 10 */{m:[
+  [`Two coherent sources <span class="eq">S₁</span> and <span class="eq">S₂</span> emit light of wavelength <span class="eq">λ</span> in phase. <span class="eq">S₁</span> and <span class="eq">S₂</span> are separated by <span class="eq">2λ</span> along the horizontal, and the screen is at distance <span class="eq">D</span> from <span class="eq">S₂</span>. The distance <span class="eq">OP</span> so that intensity at <span class="eq">P</span> equals that at <span class="eq">O</span> is:`,
+   [`<span class="eq">D√2</span>`,`<span class="eq">D/2</span>`,`<span class="eq">D√3</span>`,`<span class="eq">D/√3</span>`],3],
+  [`Fringe width in Young's double slit experiment is`,
+   [`<span class="eq">λd/D</span>`,`<span class="eq">λD/d</span>`,`<span class="eq">D/λd</span>`,`<span class="eq">λ/Dd</span>`],1],
+  [`Wavefront from a distant point source is`,["spherical","plane","cylindrical","elliptical"],1],
+  [`Brewster's law is`,
+   [`<span class="eq">sin i<sub>p</sub> = n</span>`,`<span class="eq">tan i<sub>p</sub> = n</span>`,`<span class="eq">cos i<sub>p</sub> = n</span>`,`<span class="eq">i<sub>p</sub> = critical angle</span>`],1],
+  [`In YDSE, if the slit separation is doubled, the fringe width`,["doubles","halves","remains the same","becomes zero"],1],
+  [`The phenomenon of diffraction is more prominent when the obstacle size is`,["much larger than wavelength","comparable to wavelength","much smaller than wavelength","zero"],1],
+  [`The path difference for a bright fringe is`,
+   [`<span class="eq">nλ</span>`,`<span class="eq">(2n + 1)λ/2</span>`,`<span class="eq">nλ/2</span>`,"zero"],0],
+  [`Polarisation of light proves that light is`,["longitudinal","transverse","both","neither"],1],
+  [`The angular width of the central maximum in single-slit diffraction is`,
+   [`<span class="eq">λ/a</span>`,`<span class="eq">2λ/a</span>`,`<span class="eq">a/λ</span>`,`<span class="eq">2a/λ</span>`],1],
+  [`Distance between slits in YDSE is <span class="eq">d = 20λ</span>. The angle <span class="eq">θ</span> where the central maximum (zero path difference) is obtained is:`,
+   ["0°","<span class='eq'>sin⁻¹(1/20)</span>","45°","30°"],0]
+],
+t2:[
+  `State Huygens' principle.`,
+  `What is the phase difference between two waves for destructive interference?`,
+  `Define fringe width and write its expression.`,
+  `State Brewster's law.`,
+  `In a double slit experiment, <span class="eq">d = 1 mm, D = 1 m</span> and <span class="eq">λ = 600 nm</span>. Find the fringe width.`
+],
+t3:[
+  `Derive the conditions for constructive and destructive interference in Young's double slit experiment.`,
+  `Explain single-slit diffraction and show that the angular width of the central maximum is <span class="eq">2λ/a</span>.`,
+  `In YDSE, the distance between slits is <span class="eq">d = 20λ</span>. Find the angle <span class="eq">θ</span> where (i) central maximum is obtained, (ii) third-order maximum is obtained.`,
+  `Explain polarisation of light by a polariser. State Malus's law.`,
+  `What is the difference between interference and diffraction?`
+],
+t5:[
+  `Explain single-slit diffraction and show that the angular width of the central maximum is <span class="eq">2λ/a</span>.`,
+  `Derive the expression for the intensity at a point in Young's double slit experiment. Plot the intensity distribution.`,
+  `Describe the Young's double slit experiment with a neat diagram. Derive the expression for fringe width.`,
+  `Explain the concept of polarisation. Describe polarisation by reflection and by scattering. State Brewster's law.`,
+  `In a YDSE, the two slits are <span class="eq">1 mm</span> apart and the screen is <span class="eq">1 m</span> away. If the wavelength of light is <span class="eq">600 nm</span>, find the fringe width. If the source emits two wavelengths <span class="eq">600 nm</span> and <span class="eq">480 nm</span>, find the distance of the nearest point from the centre where the bright fringes coincide.`
+],
+c:[
+  `In a double slit experiment, <span class="eq">d = 1 mm, D = 1 m</span> and <span class="eq">λ = 600 nm</span>.`,
+  [`Find the fringe width.`,`Find the distance of the 3rd bright fringe from the centre.`,`What happens to the fringe width if <span class="eq">λ</span> is doubled?`,`What happens if the whole apparatus is immersed in water <span class="eq">(n = 4/3)</span>?`,`Name the phenomenon observed on the screen.`]
+]
+},
+/* 11 */{m:[
+  [`Photons of frequency <span class="eq">ν</span> are incident on metals <span class="eq">A</span> and <span class="eq">B</span> of threshold frequencies <span class="eq">ν/2</span> and <span class="eq">ν/3</span> respectively. The ratio of maximum kinetic energies of emitted electrons from <span class="eq">A</span> to <span class="eq">B</span> is:`,
+   ["2 : 3","3 : 4","1 : 3","<span class='eq'>√3 : √2</span>"],1],
+  [`Photoelectric emission occurs only if`,
+   [`<span class="eq">ν &gt; ν₀</span>`,`<span class="eq">ν &lt; ν₀</span>`,"intensity is high","the metal is heated"],0],
+  [`de Broglie wavelength is`,
+   [`<span class="eq">p/h</span>`,`<span class="eq">h/p</span>`,`<span class="eq">hp</span>`,`<span class="eq">h/p²</span>`],1],
+  [`Stopping potential depends on`,["intensity","frequency","area of plate","source distance"],1],
+  [`The SI unit of work function is`,["joule","electronvolt","watt","newton"],0],
+  [`The maximum kinetic energy of photoelectrons is independent of`,["frequency","intensity","work function","none of these"],1],
+  [`The photoelectric effect can be explained by`,["wave theory","particle theory of light","both","neither"],1],
+  [`The de Broglie wavelength of an electron accelerated through potential <span class="eq">V</span> is proportional to`,
+   [`<span class="eq">V</span>`,`<span class="eq">1/V</span>`,`<span class="eq">1/√V</span>`,`<span class="eq">√V</span>`],2],
+  [`The number of photoelectrons emitted per second depends on`,["frequency","intensity","work function","both a and b"],1],
+  [`The de Broglie wavelength of a body moving with speed <span class="eq">v</span> is <span class="eq">λ</span>. It loses some mass and gains twice the speed; its kinetic energy becomes twice its initial value. The new de Broglie wavelength is:`,
+   [`<span class="eq">λ/2</span>`,`<span class="eq">λ</span>`,`<span class="eq">2λ</span>`,`<span class="eq">λ/4</span>`],1]
+],
+t2:[
+  `Define work function and threshold frequency.`,
+  `Write Einstein's photoelectric equation.`,
+  `What is the de Broglie wavelength of a particle?`,
+  `Why is the photoelectric effect instantaneous?`,
+  `An electron is accelerated from rest through <span class="eq">100 V</span>. Find its de Broglie wavelength <span class="eq">(λ = 12.27/√V Å)</span>.`
+],
+t3:[
+  `Write Einstein's photoelectric equation and explain threshold frequency and instantaneous emission.`,
+  `Explain the laws of photoelectric emission on the basis of Einstein's photoelectric equation.`,
+  `An electron is accelerated from rest through <span class="eq">100 V</span>. Find its de Broglie wavelength. How does <span class="eq">λ</span> change if the potential is made 4 times?`,
+  `The de Broglie wavelength of a body moving with speed <span class="eq">v</span> is <span class="eq">λ</span>. It loses some mass and gains twice the speed. Its kinetic energy also becomes twice its initial value. Find the new de Broglie wavelength.`,
+  `A metal has work function <span class="eq">2.0 eV</span>. Find the threshold frequency and the maximum kinetic energy of photoelectrons when light of wavelength <span class="eq">400 nm</span> is incident on it.`
+],
+t5:[
+  `Explain the photoelectric effect on the basis of Einstein's theory. Draw the graph of stopping potential vs frequency and explain how it gives the value of <span class="eq">h/e</span>.`,
+  `Derive the expression for de Broglie wavelength. Show that the de Broglie wavelength of an electron accelerated through a potential <span class="eq">V</span> is <span class="eq">12.27/√V Å</span>.`,
+  `Explain the laws of photoelectric emission. How does the stopping potential vary with frequency?`,
+  `A photon of energy <span class="eq">5 eV</span> strikes a metal of work function <span class="eq">2 eV</span>. Find the maximum kinetic energy and the stopping potential of the photoelectrons. Also find the de Broglie wavelength of the fastest electron.`,
+  `Photons of frequency <span class="eq">ν</span> are incident on metals <span class="eq">A</span> and <span class="eq">B</span> with threshold frequencies <span class="eq">ν/2</span> and <span class="eq">ν/3</span>. Find the ratio of maximum kinetic energies of emitted electrons from <span class="eq">A</span> to <span class="eq">B</span>.`
+],
+c:[
+  `An electron is accelerated from rest through <span class="eq">100 V</span>.`,
+  [`Find its de Broglie wavelength <span class="eq">(λ = 12.27/√V Å)</span>.`,`How does <span class="eq">λ</span> change if the potential is made 4 times?`,`What is the maximum speed of the electron?`,`What is the energy gained by the electron in eV?`,`What is the work function if the electron is emitted from a metal with threshold frequency <span class="eq">ν₀</span>?`]
+]
+},
+/* 12 */{m:[
+  [`A ray of light is incident along the normal to a plane mirror. Assertion: it retraces its path. Reason: angle of incidence is <span class="eq">π/2</span>.`,
+   ["Both true, R explains A","Both true, R does not explain A","A true, R false","A false, R true"],2],
+  [`Energy of the nth orbit of hydrogen is`,
+   [`<span class="eq">−13.6n² eV</span>`,`<span class="eq">−13.6/n² eV</span>`,`<span class="eq">−13.6/n eV</span>`,`<span class="eq">+13.6/n² eV</span>`],1],
+  [`The spectral series of hydrogen that lies in the visible region is`,["Lyman","Balmer","Paschen","Brackett"],1],
+  [`The angular momentum of an electron in the nth orbit is`,
+   [`<span class="eq">nh/2π</span>`,`<span class="eq">nh/π</span>`,`<span class="eq">2πnh</span>`,`<span class="eq">h/2π</span>`],0],
+  [`The energy required to ionise a hydrogen atom in the ground state is`,["13.6 eV","3.4 eV","1.51 eV","0.85 eV"],0],
+  [`The number of spectral lines emitted when an electron jumps from <span class="eq">n = 3</span> to <span class="eq">n = 1</span> is`,["1","2","3","4"],2],
+  [`The wavelength of the first line of the Lyman series is`,["1216 Å","6563 Å","1026 Å","912 Å"],0],
+  [`The Rydberg constant is approximately`,
+   [`<span class="eq">1.097×10⁷ m⁻¹</span>`,`<span class="eq">1.097×10⁶ m⁻¹</span>`,`<span class="eq">1.097×10⁵ m⁻¹</span>`,`<span class="eq">1.097×10⁸ m⁻¹</span>`],0],
+  [`The radius of the nth Bohr orbit is proportional to`,
+   [`<span class="eq">n</span>`,`<span class="eq">n²</span>`,`<span class="eq">1/n</span>`,`<span class="eq">1/n²</span>`],1],
+  [`In Bohr's model, the electron revolves in`,["circular orbits","elliptical orbits","parabolic orbits","random paths"],0]
+],
+t2:[
+  `State Bohr's quantisation condition for angular momentum.`,
+  `What is the significance of the negative sign in the energy of a bound electron?`,
+  `Define ionisation energy of hydrogen.`,
+  `Why is the Balmer series visible?`,
+  `A hydrogen electron falls from <span class="eq">n = 3</span> to <span class="eq">n = 1</span>. Find the energy of the emitted photon.`
+],
+t3:[
+  `Using the Rydberg formula, find the wavelength of the first Balmer line <span class="eq">(R = 1.097×10⁷ m⁻¹)</span>.`,
+  `A hydrogen electron falls from <span class="eq">n = 3</span> to <span class="eq">n = 1</span>. Find the energy of the emitted photon and name the spectral series.`,
+  `Explain the limitations of Bohr's model.`,
+  `Calculate the radius of the first Bohr orbit of hydrogen <span class="eq">(r₁ = 0.53 Å)</span>.`,
+  `Draw the energy level diagram of hydrogen. Show the Lyman, Balmer and Paschen series.`
+],
+t5:[
+  `State Bohr's postulates and explain how they account for the discrete energy levels of the hydrogen atom.`,
+  `Draw the energy level diagram of hydrogen. Show the Lyman, Balmer and Paschen series. Calculate the energy and wavelength for the <span class="eq">3 → 1</span> transition.`,
+  `A hydrogen atom is excited to the <span class="eq">n = 4</span> state. How many spectral lines are possible when it de-excites? Find the wavelength of the longest wavelength line.`,
+  `Explain the limitations of Bohr's model of the hydrogen atom.`,
+  `The energy of an electron in the nth orbit of hydrogen is <span class="eq">E<sub>n</sub> = −13.6/n² eV</span>. Find the wavelength of the photon emitted when the electron jumps from <span class="eq">n = 3</span> to <span class="eq">n = 2</span>.`
+],
+c:[
+  `A hydrogen electron falls from <span class="eq">n = 3</span> to <span class="eq">n = 1</span>.`,
+  [`Find the energy of the emitted photon.`,`Name the spectral series.`,`Find the wavelength of the emitted photon.`,`What is the energy of the electron in the <span class="eq">n = 3</span> state?`,`What is the ionisation energy of hydrogen?`]
+]
+},
+/* 13 */{m:[
+  [`The ratio of nuclear densities of two nuclei having mass numbers <span class="eq">64</span> and <span class="eq">125</span> is:`,
+   [`<span class="eq">64/125</span>`,`<span class="eq">4/5</span>`,`<span class="eq">5/4</span>`,`<span class="eq">1</span>`],3],
+  [`Given <span class="eq">m(⁵⁶₂₆Fe) = 55.934939u</span>, <span class="eq">m<sub>p</sub> = 1.007825u</span>, <span class="eq">m<sub>n</sub> = 1.00865u</span>. The binding energy per nucleon of <span class="eq">Fe</span> is:`,
+   ["8.790 MeV","7.75 MeV","7.5 MeV","Data insufficient"],0],
+  [`Half-life <span class="eq">T</span> and decay constant <span class="eq">λ</span> are related by`,
+   [`<span class="eq">T = 0.693λ</span>`,`<span class="eq">T = 0.693/λ</span>`,`<span class="eq">T = λ/0.693</span>`,`<span class="eq">T = 1/λ</span>`],1],
+  [`Binding energy per nucleon is maximum near`,["hydrogen","Fe-56","U-238","helium"],1],
+  [`The mass of a nucleus is always`,["greater than the sum of its constituents","less than the sum of its constituents","equal to the sum of its constituents","zero"],1],
+  [`The SI unit of radioactive activity is`,["curie","becquerel","rutherford","gray"],1],
+  [`In nuclear fission, the energy released is approximately`,["200 MeV","2 MeV","20 MeV","2000 MeV"],0],
+  [`The force that holds nucleons together is`,["electromagnetic","gravitational","strong nuclear","weak nuclear"],2],
+  [`A radioactive sample has a half-life of <span class="eq">10 days</span>. After <span class="eq">30 days</span>, the fraction remaining is`,
+   [`<span class="eq">1/2</span>`,`<span class="eq">1/4</span>`,`<span class="eq">1/8</span>`,`<span class="eq">1/16</span>`],2],
+  [`The isotope used in carbon dating is`,["C-12","C-13","C-14","C-15"],2]
+],
+t2:[
+  `Define mass defect and binding energy.`,
+  `What is meant by half-life of a radioactive substance?`,
+  `Why is nuclear density independent of mass number?`,
+  `Find the ratio of radii of two nuclei of mass numbers <span class="eq">27</span> and <span class="eq">64</span>.`,
+  `A radioactive sample of <span class="eq">80 g</span> has a half-life of <span class="eq">10 days</span>. How much remains after <span class="eq">30 days</span>?`
+],
+t3:[
+  `Derive the radioactive decay law <span class="eq">N = N₀ e<sup>−λt</sup></span>.`,
+  `Explain the variation of binding energy per nucleon with mass number and use it to explain fission and fusion.`,
+  `A radioactive sample of <span class="eq">80 g</span> has a half-life of <span class="eq">10 days</span>. How much remains after <span class="eq">30 days</span>? After how many days will <span class="eq">5 g</span> remain?`,
+  `Differentiate between nuclear fission and fusion. The fission properties of <span class="eq">⁹⁴Pu²³⁹</span> are similar to <span class="eq">⁹²U²³⁵</span>. How much energy (in MeV) is released if all atoms in <span class="eq">1 kg</span> of pure <span class="eq">⁹⁴Pu²³⁹</span> undergo fission? Average energy per fission <span class="eq">= 180 MeV</span>.`,
+  `In the reaction <span class="eq">₆C¹² + ₆C¹² → ₁₀Ne²⁰ + ₂He⁴</span>, protons and neutrons are conserved. Explain how mass is converted into energy.`
+],
+t5:[
+  `Explain the variation of binding energy per nucleon with mass number and use it to explain fission and fusion.`,
+  `Derive the radioactive decay law <span class="eq">N = N₀ e<sup>−λt</sup></span>. Hence derive the relation between half-life and decay constant.`,
+  `Describe the construction and working of a nuclear reactor with a neat diagram.`,
+  `Explain the different types of radioactive decay <span class="eq">(α, β, γ)</span> with their characteristics.`,
+  `A radioactive sample has a half-life of <span class="eq">10 days</span>. If initially there are <span class="eq">80 g</span>, find the mass remaining after <span class="eq">30 days</span> and the time taken for the mass to reduce to <span class="eq">5 g</span>.`
+],
+c:[
+  `A radioactive sample of <span class="eq">80 g</span> has a half-life of <span class="eq">10 days</span>.`,
+  [`How much remains after <span class="eq">30 days</span>?`,`After how many days will <span class="eq">5 g</span> remain?`,`What is the decay constant?`,`How many half-lives have elapsed in <span class="eq">30 days</span>?`,`What type of radiation is most penetrating?`]
+]
+},
+/* 14 */{m:[
+  [`In forward bias, the depletion width of a p-n junction`,["increases","decreases","stays constant","becomes infinite"],1],
+  [`Majority carriers in an n-type semiconductor are`,["holes","electrons","protons","ions"],1],
+  [`Output is 1 only when both inputs are 1 in a`,["OR gate","AND gate","NOR gate","NOT gate"],1],
+  [`The conductivity of a semiconductor increases with`,["decrease in temperature","increase in temperature","increase in doping only","decrease in doping"],1],
+  [`A p-type semiconductor is formed by doping with`,["trivalent impurity","pentavalent impurity","tetravalent impurity","monovalent impurity"],0],
+  [`The barrier potential of a silicon diode is approximately`,["0.3 V","0.7 V","1.1 V","5 V"],1],
+  [`A Zener diode is used as a`,["rectifier","voltage regulator","amplifier","oscillator"],1],
+  [`The output of a NAND gate is 0 when`,["both inputs are 0","both inputs are 1","one input is 0","any input is 0"],1],
+  [`The number of diodes required in a full-wave rectifier is`,["1","2","3","4"],1],
+  [`The forbidden energy gap of a conductor is`,["zero","about 1 eV","about 5 eV","infinite"],0]
+],
+t2:[
+  `Differentiate between intrinsic and extrinsic semiconductors.`,
+  `What is a p-n junction?`,
+  `Why is a Zener diode heavily doped?`,
+  `What is the function of a rectifier?`,
+  `A silicon diode (barrier potential <span class="eq">0.7 V</span>) is forward-biased with a <span class="eq">5 V</span> source and a <span class="eq">430 Ω</span> series resistor. Find the current.`
+],
+t3:[
+  `Draw the circuit diagram of a p-n junction diode in forward and reverse biasing and draw its I–V characteristics in the two cases.`,
+  `Explain formation of the depletion region and barrier potential, and describe the V–I characteristics in forward and reverse bias.`,
+  `A silicon diode (barrier potential <span class="eq">0.7 V</span>) is forward-biased with a <span class="eq">5 V</span> source and a <span class="eq">430 Ω</span> series resistor. Find the current. What happens if the diode is reverse-biased?`,
+  `Explain the working of a full-wave rectifier with a neat circuit diagram and input/output waveforms.`,
+  `Draw the logic symbols and truth tables for AND, OR, NOT, NAND and NOR gates.`
+],
+t5:[
+  `Explain formation of the depletion region and barrier potential, and describe the V–I characteristics in forward and reverse bias.`,
+  `With a circuit diagram, explain how a p-n junction diode works as a half-wave rectifier. Draw the input and output waveforms.`,
+  `Explain the working of a full-wave rectifier with a neat circuit diagram. Draw the input and output waveforms.`,
+  `Explain the working of a Zener diode as a voltage regulator with a neat circuit diagram.`,
+  `A silicon diode (barrier potential <span class="eq">0.7 V</span>) is forward-biased with a <span class="eq">5 V</span> source and a <span class="eq">430 Ω</span> series resistor. Find the current. What happens to the current if the diode is reverse-biased? Explain.`
+],
+c:[
+  `A silicon diode (barrier potential <span class="eq">0.7 V</span>) is forward-biased with a <span class="eq">5 V</span> source and a <span class="eq">430 Ω</span> series resistor.`,
+  [`Find the current in the circuit.`,`What happens to the current if the diode is reverse-biased?`,`What is the resistance of the diode in forward bias?`,`What is the resistance of the diode in reverse bias?`,`Name the material used to make the diode.`]
+]
+}
+];
+
+/* ============================================================
+   SOLUTIONS (formatted equations)
+   ============================================================ */
+Q[0].s = {
+  t2:[
+    `<span class="eqb">F⃗₁₂ = <span class="frac"><span class="top">k q₁q₂</span><span class="bot">r²</span></span> r̂₁₂ , &nbsp; k = <span class="frac"><span class="top">1</span><span class="bot">4πε₀</span></span> ≈ 9×10⁹ N m² C⁻²</span>Force acts along the line joining charges: repulsive for like, attractive for unlike.`,
+    `<span class="eq">p⃗ = q × 2a⃗</span> (charge × separation). SI unit: C m. Direction: from <span class="eq">−q</span> to <span class="eq">+q</span>.`,
+    `At a point of intersection the field would have two directions, but the field at a point has only one direction.`,
+    `<span class="eqb">φ<sub>net</sub> = <span class="frac"><span class="top">q<sub>enc</sub></span><span class="bot">ε₀</span></span> = <span class="frac"><span class="top">(+q − q)</span><span class="bot">ε₀</span></span> = 0</span>`,
+    `(i) Charge is additive. (ii) Charge is quantised: <span class="eq">q = ne</span>. (Also conserved.)`
+  ],
+  t3:[
+    `<span class="eqb">E = <span class="frac"><span class="top">kp</span><span class="bot">(r² + a²)<sup>3/2</sup></span></span> &nbsp;→&nbsp; E = <span class="frac"><span class="top">kp</span><span class="bot">r³</span></span> (r ≫ a)</span>Both fields have magnitude <span class="eq">kq/(r² + a²)</span>; perpendicular components cancel, axial components add, directed opposite to <span class="eq">p</span>.`,
+    `<span class="eqb">F = k<span class="frac"><span class="top">q₁q₂</span><span class="bot">r²</span></span> = 9×10⁹ × <span class="frac"><span class="top">(3×10⁻⁶)(4×10⁻⁶)</span><span class="bot">(0.1)²</span></span> = 10.8 N</span>`,
+    `<span class="eqb">2EA = <span class="frac"><span class="top">σA</span><span class="bot">ε₀</span></span> &nbsp;⇒&nbsp; E = <span class="frac"><span class="top">σ</span><span class="bot">2ε₀</span></span></span>Cylindrical Gaussian surface through the sheet: flux through two flat faces, zero through curved side.`,
+    `<span class="eqb">E·4πr² = <span class="frac"><span class="top">Q</span><span class="bot">ε₀</span></span> &nbsp;⇒&nbsp; E = <span class="frac"><span class="top">Q</span><span class="bot">4πε₀r²</span></span></span>Same as a point charge <span class="eq">Q</span> at the centre.`,
+    `<span class="eqb">φ = EA cosθ = 200 × 0.01 × cos 60° = 1 N m² C⁻¹</span>Flux <span class="eq">φ = ∮E⃗·dA⃗</span>; SI unit <span class="eq">N m² C⁻¹</span>.`
+  ],
+  t5:[
+    `<b>Axial:</b> <span class="eqb">E = <span class="frac"><span class="top">2kpr</span><span class="bot">(r² − a²)²</span></span> &nbsp;→&nbsp; <span class="frac"><span class="top">2kp</span><span class="bot">r³</span></span></span><b>Equatorial:</b> <span class="eqb">E = <span class="frac"><span class="top">kp</span><span class="bot">(r² + a²)<sup>3/2</sup></span></span> &nbsp;→&nbsp; <span class="frac"><span class="top">kp</span><span class="bot">r³</span></span></span>`,
+    `<span class="eqb">τ⃗ = p⃗ × E⃗ , &nbsp; τ = pE sinθ , &nbsp; U = −pE cosθ = −p⃗·E⃗</span>Stable at <span class="eq">θ = 0°</span>, unstable at <span class="eq">θ = 180°</span>.`,
+    `<span class="eqb">r &gt; R : E = <span class="frac"><span class="top">Q</span><span class="bot">4πε₀r²</span></span> , &nbsp; r = R : E = <span class="frac"><span class="top">Q</span><span class="bot">4πε₀R²</span></span> , &nbsp; r &lt; R : E = 0</span>`,
+    `<span class="eqb">E·2πrl = <span class="frac"><span class="top">λl</span><span class="bot">ε₀</span></span> &nbsp;⇒&nbsp; E = <span class="frac"><span class="top">λ</span><span class="bot">2πε₀r</span></span></span>At <span class="eq">r = 0.2 m, λ = 2×10⁻⁷ C/m</span>: <span class="eq">E = <span class="frac"><span class="top">2kλ</span><span class="bot">r</span></span> = 1.8×10⁴ N/C</span>`,
+    `<span class="eqb">E = <span class="frac"><span class="top">λ</span><span class="bot">2πε₀r</span></span> , &nbsp; <span class="frac"><span class="top">mv²</span><span class="bot">r</span></span> = eE = <span class="frac"><span class="top">eλ</span><span class="bot">2πε₀r</span></span></span><span class="eqb">KE = <span class="frac"><span class="top">1</span><span class="bot">2</span></span>mv² = <span class="frac"><span class="top">eλ</span><span class="bot">4πε₀</span></span> = 2keλ = 2.88×10⁻⁹ λ J</span>Graph of <span class="eq">KE</span> vs <span class="eq">λ</span>: straight line through origin.`
+  ],
+  c:[
+    `<span class="eqb">φ = <span class="frac"><span class="top">q</span><span class="bot">ε₀</span></span> = <span class="frac"><span class="top">2×10⁻⁶</span><span class="bot">8.85×10⁻¹²</span></span> ≈ 2.26×10⁵ N m² C⁻¹</span>`,
+    `<span class="eqb">φ<sub>face</sub> = <span class="frac"><span class="top">φ</span><span class="bot">6</span></span> ≈ 3.77×10⁴ N m² C⁻¹</span>`,
+    `No change: flux depends only on the enclosed charge.`,
+    `No change: a charge outside contributes zero net flux.`,
+    `Gauss's law: net flux through a closed surface <span class="eq">= q<sub>enc</sub>/ε₀</span>.`
+  ]
+};
+
+Q[1].s = {
+  t2:[
+    `<span class="eq">C = <span class="frac"><span class="top">Q</span><span class="bot">V</span></span></span> SI unit: farad <span class="eq">(F = C V⁻¹)</span>.`,
+    `In an external field a dielectric develops a net dipole moment per unit volume (induced dipoles or aligned polar molecules). It opposes the applied field.`,
+    `<span class="eq">E = −<span class="frac"><span class="top">dV</span><span class="bot">dr</span></span></span> Field points towards decreasing potential.`,
+    `Concentric spheres centred on the charge, because <span class="eq">V = kq/r</span> is the same at every point at equal <span class="eq">r</span>.`,
+    `<span class="eqb">Q = CV = 10×10⁻⁶ × 50 = 5×10⁻⁴ C = 500 μC</span>`
+  ],
+  t3:[
+    `<span class="eqb">V = <span class="frac"><span class="top">kp</span><span class="bot">r² − a²</span></span> &nbsp;→&nbsp; <span class="frac"><span class="top">kp</span><span class="bot">r²</span></span> (r ≫ a)</span>`,
+    `<span class="eqb">U = <span class="frac"><span class="top">kq₁q₂</span><span class="bot">r</span></span></span>`,
+    `<span class="eqb"><span class="frac"><span class="top">1</span><span class="bot">C<sub>s</sub></span></span> = <span class="frac"><span class="top">1</span><span class="bot">C₁</span></span> + <span class="frac"><span class="top">1</span><span class="bot">C₂</span></span> + <span class="frac"><span class="top">1</span><span class="bot">C₃</span></span> , &nbsp; C<sub>p</sub> = C₁ + C₂ + C₃</span>`,
+    `<span class="eqb">C = <span class="frac"><span class="top">ε₀A</span><span class="bot">d</span></span> = <span class="frac"><span class="top">8.85×10⁻¹² × 0.01</span><span class="bot">10⁻³</span></span> = 8.85×10⁻¹¹ F</span><span class="eqb">Q = CV = 8.85×10⁻⁹ C</span>`,
+    `Inside a conductor free charges rearrange until the net field is zero. Excess charge resides on the surface; the surface field is normal with magnitude <span class="eq">σ/ε₀</span>. Electrostatic shielding: a cavity inside a conductor is free of external fields.`
+  ],
+  t5:[
+    `<span class="eqb">C = <span class="frac"><span class="top">ε₀A</span><span class="bot">d − t(1 − 1/K)</span></span></span>If slab fills the gap <span class="eq">(t = d)</span>: <span class="eq">C = <span class="frac"><span class="top">Kε₀A</span><span class="bot">d</span></span></span>`,
+    `<span class="eqb">W = ∫ pE sinθ dθ = pE(cosθ₀ − cosθ) &nbsp;⇒&nbsp; U = −pE cosθ = −p⃗·E⃗</span>`,
+    `Inside a conductor <span class="eq">E = 0</span> because free charges rearrange until the net field vanishes. Excess charge lies on the surface; the surface field is normal with magnitude <span class="eq">σ/ε₀</span>; the whole conductor is at one potential. Electrostatic shielding: a cavity inside a conductor is free of external fields.`,
+    `<span class="eqb">E = <span class="frac"><span class="top">σ</span><span class="bot">2ε₀</span></span> = <span class="frac"><span class="top">(1/18π)×10⁻¹⁵</span><span class="bot">2 × 8.85×10⁻¹²</span></span> = 10⁻⁶ V/m</span>Point <span class="eq">Q</span>, because at <span class="eq">50 cm</span> the charge sheet acts as a finite sheet and the magnitude remains the same towards the middle region of the planar sheet.`,
+    `<span class="eqb">F = <span class="frac"><span class="top">k(10 μC)(20 μC)</span><span class="bot">r²</span></span> = <span class="frac"><span class="top">1.8×10⁻¹</span><span class="bot">r²</span></span></span>After contact, each carries <span class="eq">(10 − 20)/2 = −5 μC</span>. At <span class="eq">r/2</span>: <span class="eqb">F′ = <span class="frac"><span class="top">k(5 μC)(5 μC)</span><span class="bot">(r/2)²</span></span> = <span class="frac"><span class="top">0.9×10⁻¹</span><span class="bot">r²</span></span> = <span class="frac"><span class="top">F</span><span class="bot">2</span></span></span>`
+  ],
+  c:[
+    `<span class="eqb"><span class="frac"><span class="top">1</span><span class="bot">C</span></span> = <span class="frac"><span class="top">1</span><span class="bot">2</span></span> + <span class="frac"><span class="top">1</span><span class="bot">3</span></span> + <span class="frac"><span class="top">1</span><span class="bot">6</span></span> = 1 &nbsp;⇒&nbsp; C = 1 μF</span>`,
+    `<span class="eqb">Q = CV = 1 μF × 12 V = 12 μC</span>Same on each capacitor in series.`,
+    `<span class="eqb">V = <span class="frac"><span class="top">Q</span><span class="bot">C</span></span> = <span class="frac"><span class="top">12 μC</span><span class="bot">6 μF</span></span> = 2 V</span>`,
+    `<span class="eqb">Q = CV = 6 μF × 12 V = 72 μC</span>`,
+    `<span class="eqb">C<sub>p</sub> = 2 + 3 + 6 = 11 μF</span>`
+  ]
+};
+
+Q[2].s = {
+  t2:[
+    `Drift velocity: average velocity acquired by free electrons under an applied field. Mobility <span class="eq">μ = <span class="frac"><span class="top">v<sub>d</sub></span><span class="bot">E</span></span></span>, SI unit <span class="eq">m² V⁻¹ s⁻¹</span>.`,
+    `<span class="eq">V = IR</span> at constant temperature and physical state.`,
+    `Internal resistance is the resistance offered by the electrolyte and electrodes of a cell to the flow of current inside it. It causes a drop in terminal voltage when current flows.`,
+    `<span class="eqb">R₁ = <span class="frac"><span class="top">V²</span><span class="bot">P₁</span></span> , &nbsp; R₂ = <span class="frac"><span class="top">V²</span><span class="bot">P₂</span></span> , &nbsp; R<sub>s</sub> = <span class="frac"><span class="top">V²(P₁ + P₂)</span><span class="bot">P₁P₂</span></span></span><span class="eqb">P<sub>s</sub> = <span class="frac"><span class="top">V²</span><span class="bot">R<sub>s</sub></span></span> = <span class="frac"><span class="top">P₁P₂</span><span class="bot">P₁ + P₂</span></span></span>In parallel, each heater gets full <span class="eq">V</span>, so powers are <span class="eq">P₁</span> and <span class="eq">P₂</span> — not the same unless <span class="eq">P₁ = P₂</span>.`,
+    `<span class="eqb">R = <span class="frac"><span class="top">4 × 6</span><span class="bot">4 + 6</span></span> = 2.4 Ω , &nbsp; I = <span class="frac"><span class="top">12</span><span class="bot">2.4</span></span> = 5 A</span>`
+  ],
+  t3:[
+    `Kirchhoff's junction rule (conservation of charge) and loop rule (conservation of energy). Wheatstone bridge: at balance no current through galvanometer; applying the rules gives <span class="eq">P/Q = R/S</span>.`,
+    `<span class="eqb">I = <span class="frac"><span class="top">E</span><span class="bot">R + r</span></span> = <span class="frac"><span class="top">1.5</span><span class="bot">2.5 + 0.5</span></span> = 0.5 A</span><span class="eqb">V = E − Ir = 1.5 − 0.5 × 0.5 = 1.25 V</span>`,
+    `<span class="eqb">I = neAv<sub>d</sub> , &nbsp; v<sub>d</sub> = <span class="frac"><span class="top">eEτ</span><span class="bot">m</span></span></span><span class="eqb">I = neA<span class="frac"><span class="top">eEτ</span><span class="bot">m</span></span> = <span class="frac"><span class="top">ne²Aτ</span><span class="bot">m</span></span> · <span class="frac"><span class="top">V</span><span class="bot">l</span></span></span>`,
+    `Each half <span class="eq">= 5 Ω</span>. <span class="eqb">R = <span class="frac"><span class="top">5 × 5</span><span class="bot">5 + 5</span></span> = 2.5 Ω</span>`,
+    `<span class="eqb">E<sub>eq</sub> = <span class="frac"><span class="top">E₁r₂ + E₂r₁</span><span class="bot">r₁ + r₂</span></span> , &nbsp; r<sub>eq</sub> = <span class="frac"><span class="top">r₁r₂</span><span class="bot">r₁ + r₂</span></span></span>`
+  ],
+  t5:[
+    `Kirchhoff's junction rule (conservation of charge) and loop rule (conservation of energy). For a Wheatstone bridge at balance (no current through galvanometer): <span class="eqb">P/Q = R/S</span>`,
+    `<span class="eqb">I = neAv<sub>d</sub> , &nbsp; v<sub>d</sub> = <span class="frac"><span class="top">eEτ</span><span class="bot">m</span></span> , &nbsp; E = <span class="frac"><span class="top">V</span><span class="bot">l</span></span></span><span class="eqb">I = <span class="frac"><span class="top">ne²Aτ</span><span class="bot">ml</span></span> V &nbsp;⇒&nbsp; V ∝ I</span>`,
+    `<span class="eqb">(a) E<sub>eq</sub> = <span class="frac"><span class="top">E₁r₂ + E₂r₁</span><span class="bot">r₁ + r₂</span></span></span><span class="eqb">(b) r<sub>eq</sub> = <span class="frac"><span class="top">r₁r₂</span><span class="bot">r₁ + r₂</span></span></span><span class="eqb">(c) V = E<sub>eq</sub> − I r<sub>eq</sub></span>`,
+    `<span class="eqb">I = <span class="frac"><span class="top">V</span><span class="bot">R</span></span> = <span class="frac"><span class="top">6</span><span class="bot">12</span></span> = 0.5 A , &nbsp; P = <span class="frac"><span class="top">V²</span><span class="bot">R</span></span> = <span class="frac"><span class="top">36</span><span class="bot">12</span></span> = 3 W</span><span class="eqb">Q = msΔT = 0.2 × 4200 × 10 = 8400 J , &nbsp; t = <span class="frac"><span class="top">Q</span><span class="bot">P</span></span> = <span class="frac"><span class="top">8400</span><span class="bot">3</span></span> = 2800 s</span>`,
+    `Apply Kirchhoff's rules to the network. Assign currents and solve the loop equations. For branch <span class="eq">BM</span>, the reduced network gives the branch current from the given emfs and resistances.`
+  ],
+  c:[
+    `<span class="eqb">I = <span class="frac"><span class="top">E</span><span class="bot">R + r</span></span> = <span class="frac"><span class="top">1.5</span><span class="bot">2.5 + 0.5</span></span> = 0.5 A</span>`,
+    `<span class="eqb">V = E − Ir = 1.5 − 0.5 × 0.5 = 1.25 V</span>`,
+    `<span class="eqb">P = I²R = (0.5)² × 2.5 = 0.625 W</span>`,
+    `<span class="eqb">P<sub>int</sub> = I²r = (0.5)² × 0.5 = 0.125 W</span>`,
+    `Terminal voltage increases (approaches emf) as external resistance increases.`
+  ]
+};
+
+Q[3].s = {
+  t2:[
+    `<span class="eqb">dB⃗ = <span class="frac"><span class="top">μ₀</span><span class="bot">4π</span></span> · <span class="frac"><span class="top">I (dl⃗ × r̂)</span><span class="bot">r²</span></span></span>`,
+    `<span class="eqb">F⃗ = q(v⃗ × B⃗)</span>`,
+    `The ampere is the current which, when flowing in two long parallel wires <span class="eq">1 m</span> apart in vacuum, produces a force of <span class="eq">2×10⁻⁷ N</span> per metre between them.`,
+    `<span class="eqb">S = <span class="frac"><span class="top">I<sub>g</sub>G</span><span class="bot">I − I<sub>g</sub></span></span> = <span class="frac"><span class="top">5×10⁻³ × 50</span><span class="bot">1 − 0.005</span></span> ≈ 0.251 Ω</span>`,
+    `A radial magnetic field makes the plane of the coil always parallel to <span class="eq">B</span>, so torque <span class="eq">= NIAB</span> is maximum and independent of coil orientation; hence <span class="eq">θ ∝ I</span>.`
+  ],
+  t3:[
+    `<span class="eqb"><span class="frac"><span class="top">F</span><span class="bot">L</span></span> = <span class="frac"><span class="top">μ₀I₁I₂</span><span class="bot">2πd</span></span></span>Attractive for parallel currents. Setting <span class="eq">F/L = 2×10⁻⁷ N/m</span> with <span class="eq">I₁ = I₂ = 1 A</span> and <span class="eq">d = 1 m</span> defines the ampere.`,
+    `<span class="eqb">B = <span class="frac"><span class="top">μ₀IR²</span><span class="bot">2(R² + x²)<sup>3/2</sup></span></span></span>`,
+    `<span class="eqb">R<sub>s</sub> = <span class="frac"><span class="top">V</span><span class="bot">I<sub>g</sub></span></span> − G = <span class="frac"><span class="top">10</span><span class="bot">5×10⁻³</span></span> − 50 = 1950 Ω</span>`,
+    `<span class="eqb">θ = <span class="frac"><span class="top">NIAB</span><span class="bot">k</span></span> , &nbsp; I<sub>s</sub> = <span class="frac"><span class="top">θ</span><span class="bot">I</span></span> = <span class="frac"><span class="top">NAB</span><span class="bot">k</span></span></span>`,
+    `<span class="eqb">r = <span class="frac"><span class="top">mv</span><span class="bot">qB</span></span> = <span class="frac"><span class="top">9.11×10⁻³¹ × 2×10⁶</span><span class="bot">1.6×10⁻¹⁹ × 0.5</span></span> ≈ 2.28×10⁻⁵ m</span><span class="eqb">T = <span class="frac"><span class="top">2πm</span><span class="bot">qB</span></span> ≈ 7.16×10⁻¹¹ s</span>`
+  ],
+  t5:[
+    `<span class="eqb">B = <span class="frac"><span class="top">μ₀IR²</span><span class="bot">2(R² + x²)<sup>3/2</sup></span></span> &nbsp; ; &nbsp; at x = 0: &nbsp; B = <span class="frac"><span class="top">μ₀I</span><span class="bot">2R</span></span></span>`,
+    `<span class="eqb"><span class="frac"><span class="top">F</span><span class="bot">L</span></span> = <span class="frac"><span class="top">μ₀I₁I₂</span><span class="bot">2πd</span></span></span>Ampere definition: <span class="eq">2×10⁻⁷ N/m</span> for <span class="eq">1 A</span> currents <span class="eq">1 m</span> apart.`,
+    `<span class="eqb">∮B⃗·dl⃗ = μ₀I<sub>enc</sub></span>Solenoid: <span class="eq">B = μ₀nI</span>; Toroid: <span class="eq">B = <span class="frac"><span class="top">μ₀NI</span><span class="bot">2πr</span></span></span>`,
+    `<span class="eqb">S = <span class="frac"><span class="top">I<sub>g</sub>G</span><span class="bot">I − I<sub>g</sub></span></span> ≈ 0.251 Ω , &nbsp; R<sub>s</sub> = <span class="frac"><span class="top">V</span><span class="bot">I<sub>g</sub></span></span> − G = 1950 Ω</span>`,
+    `<span class="eqb">qvB = <span class="frac"><span class="top">mv²</span><span class="bot">r</span></span> &nbsp;⇒&nbsp; r = <span class="frac"><span class="top">mv</span><span class="bot">qB</span></span> , &nbsp; T = <span class="frac"><span class="top">2πr</span><span class="bot">v</span></span> = <span class="frac"><span class="top">2πm</span><span class="bot">qB</span></span></span>Period is independent of speed.`
+  ],
+  c:[
+    `<span class="eqb">S = <span class="frac"><span class="top">I<sub>g</sub>G</span><span class="bot">I − I<sub>g</sub></span></span> ≈ 0.251 Ω</span>`,
+    `<span class="eqb">R<sub>s</sub> = <span class="frac"><span class="top">V</span><span class="bot">I<sub>g</sub></span></span> − G = <span class="frac"><span class="top">10</span><span class="bot">5×10⁻³</span></span> − 50 = 1950 Ω</span>`,
+    `Ammeter resistance <span class="eq">≈ S = 0.251 Ω</span> (in parallel with <span class="eq">G</span>).`,
+    `<span class="eq">R<sub>voltmeter</sub> = G + R<sub>s</sub> = 2000 Ω</span>`,
+    `A low resistance in parallel (shunt) carries most of the current, so the galvanometer is not damaged and the meter has low resistance.`
+  ]
+};
+
+Q[4].s = {
+  t2:[
+    `Magnetic declination is the angle between the magnetic meridian and the geographic meridian at a place. Angle of dip is the angle between Earth's total magnetic field and the horizontal at a place.`,
+    `<span class="eq">χ = <span class="frac"><span class="top">M</span><span class="bot">H</span></span> , &nbsp; μ<sub>r</sub> = 1 + χ</span>`,
+    `A diamagnetic substance has negative susceptibility, so it develops a dipole moment opposite to the external field and is repelled towards weaker field regions.`,
+    `Ferromagnetic materials are strongly attracted by magnets and retain magnetism; they have large positive susceptibility and <span class="eq">μ<sub>r</sub> ≫ 1</span>. Example: iron.`,
+    `<span class="eqb">B<sub>H</sub> = B cos δ &nbsp;⇒&nbsp; B = <span class="frac"><span class="top">B<sub>H</sub></span><span class="bot">cos δ</span></span> = <span class="frac"><span class="top">0.4</span><span class="bot">cos 60°</span></span> = 0.8 G</span>`
+  ],
+  t3:[
+    `Diamagnetic: <span class="eq">χ</span> small negative, <span class="eq">μ<sub>r</sub></span> slightly less than 1, magnetism independent of temperature. Paramagnetic: <span class="eq">χ</span> small positive, <span class="eq">μ<sub>r</sub></span> slightly greater than 1, <span class="eq">χ ∝ 1/T</span>. Ferromagnetic: <span class="eq">χ</span> large positive, <span class="eq">μ<sub>r</sub> ≫ 1</span>, becomes paramagnetic above Curie temperature.`,
+    `<span class="eqb">τ = MB sinθ , &nbsp; τ⃗ = M⃗ × B⃗ , &nbsp; U = −MB cosθ = −M⃗·B⃗</span>Stable at <span class="eq">θ = 0°</span>, unstable at <span class="eq">θ = 180°</span>.`,
+    `<span class="eqb">B = <span class="frac"><span class="top">B<sub>H</sub></span><span class="bot">cos δ</span></span> = 0.8 G , &nbsp; B<sub>V</sub> = B sin δ = 0.8 × sin 60° ≈ 0.693 G</span>`,
+    `Ferromagnetism arises from aligned magnetic domains. In an unmagnetised sample domains point randomly; in a magnetic field domains align, producing strong magnetisation. Diagrams show domains before and after magnetisation.`,
+    `<span class="eqb">τ = MB sinθ = 0.4 × 0.16 × sin 30° = 0.032 N m</span>`
+  ],
+  t5:[
+    `<span class="eqb">τ⃗ = M⃗ × B⃗ , &nbsp; U = −M⃗·B⃗</span>Stable at <span class="eq">θ = 0°</span>, unstable at <span class="eq">180°</span>.`,
+    `Earth's magnetic field is described by declination, dip and horizontal component. Diagrams show the geographic and magnetic meridians and the vector decomposition.`,
+    `Diamagnetic: <span class="eq">χ &lt; 0</span> small, <span class="eq">μ<sub>r</sub> &lt; 1</span>, repelled; paramagnetic: <span class="eq">χ &gt; 0</span> small, <span class="eq">μ<sub>r</sub> &gt; 1</span>, weakly attracted; ferromagnetic: <span class="eq">χ ≫ 0, μ<sub>r</sub> ≫ 1</span>, strongly attracted, forms domains.`,
+    `Ferromagnetic materials: strong attraction, domains align with field, large <span class="eq">μ<sub>r</sub></span>, retain magnetism. Domain theory: each domain has spontaneous magnetisation; in a field, domains align. Diagrams show random domains and aligned domains.`,
+    `<span class="eqb">B<sub>axial</sub> = <span class="frac"><span class="top">μ₀ 2M</span><span class="bot">4π d³</span></span> &nbsp;⇒&nbsp; M = <span class="frac"><span class="top">4π d³ B</span><span class="bot">2μ₀</span></span> ≈ 0.032 A m²</span>`
+  ],
+  c:[
+    `<span class="eqb">B = <span class="frac"><span class="top">B<sub>H</sub></span><span class="bot">cos δ</span></span> = <span class="frac"><span class="top">0.4</span><span class="bot">cos 60°</span></span> = 0.8 G</span>`,
+    `<span class="eqb">B<sub>V</sub> = B sin δ = 0.8 × sin 60° ≈ 0.693 G</span>`,
+    `0°.`,
+    `Zero.`,
+    `Dip circle.`
+  ]
+};
+
+Q[5].s = {
+  t2:[
+    `Faraday's first law: whenever the magnetic flux linked with a circuit changes, an emf is induced in it. Second law: the induced emf is directly proportional to the rate of change of magnetic flux.`,
+    `<span class="eqb">e = −<span class="frac"><span class="top">dφ</span><span class="bot">dt</span></span></span>Lenz's law: the direction of the induced current is such that it opposes the change in magnetic flux that produced it. It is a consequence of conservation of energy.`,
+    `<span class="eqb">e = −L <span class="frac"><span class="top">dI</span><span class="bot">dt</span></span></span>Self-inductance: property of a coil by which it opposes any change of current. SI unit: henry (H).`,
+    `<span class="eqb">e = −M <span class="frac"><span class="top">dI</span><span class="bot">dt</span></span></span>Mutual inductance: property by which a changing current in one coil induces an emf in a neighbouring coil. SI unit: henry (H).`,
+    `<span class="eqb">e = N<span class="frac"><span class="top">Δφ</span><span class="bot">Δt</span></span> = 100 × <span class="frac"><span class="top">0.02</span><span class="bot">0.1</span></span> = 20 V</span>`
+  ],
+  t3:[
+    `<span class="eqb">dφ = Blv dt &nbsp;⇒&nbsp; e = <span class="frac"><span class="top">dφ</span><span class="bot">dt</span></span> = Blv</span>`,
+    `<span class="eqb">B = <span class="frac"><span class="top">μ₀NI</span><span class="bot">l</span></span> , &nbsp; L = <span class="frac"><span class="top">NBA</span><span class="bot">I</span></span> = <span class="frac"><span class="top">μ₀N²A</span><span class="bot">l</span></span> = μ₀n²Al</span>`,
+    `<span class="eqb"><span class="frac"><span class="top">V₁</span><span class="bot">V₂</span></span> = <span class="frac"><span class="top">L₁</span><span class="bot">L₂</span></span> = <span class="frac"><span class="top">5</span><span class="bot">1</span></span> , &nbsp; <span class="frac"><span class="top">I₁</span><span class="bot">I₂</span></span> = <span class="frac"><span class="top">1</span><span class="bot">5</span></span></span><span class="eqb"><span class="frac"><span class="top">U₁</span><span class="bot">U₂</span></span> = <span class="frac"><span class="top">½L₁I₁²</span><span class="bot">½L₂I₂²</span></span> = <span class="frac"><span class="top">5 × (1/25)</span><span class="bot">1 × 1</span></span> = <span class="frac"><span class="top">1</span><span class="bot">5</span></span></span>`,
+    `<span class="eqb">M = <span class="frac"><span class="top">μ₀N₁N₂A</span><span class="bot">l</span></span> = μ₀n₁n₂Al</span>`,
+    `<span class="eqb">e = Blv = 0.2 × 1 × 5 = 1 V</span>`
+  ],
+  t5:[
+    `<span class="eqb">L = μ₀n²Al , &nbsp; U = <span class="frac"><span class="top">1</span><span class="bot">2</span></span>LI²</span>Derivation: work done in establishing current <span class="eq">I</span> is <span class="eq">∫L I dI = ½LI²</span>.`,
+    `<span class="eqb">e = Blv sinθ</span>For a rod moving at angle <span class="eq">θ</span> to <span class="eq">B</span>, the component of velocity perpendicular to <span class="eq">B</span> is <span class="eq">v sinθ</span>.`,
+    `<span class="eqb">φ = NBA cosωt &nbsp;⇒&nbsp; e = <span class="frac"><span class="top">−dφ</span><span class="bot">dt</span></span> = NBAω sinωt = e₀ sinωt</span>`,
+    `<span class="eqb">e = NBAω sinωt , &nbsp; e₀ = NBAω</span>AC generator: a coil rotates in a uniform magnetic field; slip rings connect the coil to the external circuit.`,
+    `<span class="eqb">τ = <span class="frac"><span class="top">L</span><span class="bot">R</span></span> = <span class="frac"><span class="top">0.5</span><span class="bot">10</span></span> = 0.05 s , &nbsp; I₀ = <span class="frac"><span class="top">V</span><span class="bot">R</span></span> = <span class="frac"><span class="top">6</span><span class="bot">10</span></span> = 0.6 A</span>`
+  ],
+  c:[
+    `<span class="eqb">e = N<span class="frac"><span class="top">Δφ</span><span class="bot">Δt</span></span> = 100 × <span class="frac"><span class="top">0.02</span><span class="bot">0.1</span></span> = 20 V</span>`,
+    `<span class="eqb">I = <span class="frac"><span class="top">e</span><span class="bot">R</span></span> = <span class="frac"><span class="top">20</span><span class="bot">5</span></span> = 4 A</span>`,
+    `<span class="eqb">q = <span class="frac"><span class="top">NΔφ</span><span class="bot">R</span></span> = <span class="frac"><span class="top">100 × 0.02</span><span class="bot">5</span></span> = 0.4 C</span>`,
+    `By Lenz's law, the induced current opposes the decrease in flux, so it flows so as to reinforce the original field.`,
+    `Lenz's law.`
+  ]
+};
+
+Q[6].s = {
+  t2:[
+    `<span class="eqb">Q = <span class="frac"><span class="top">ω<sub>r</sub>L</span><span class="bot">R</span></span> = <span class="frac"><span class="top">1</span><span class="bot">R</span></span><span class="sq"><span>L/C</span></span></span>Quality factor measures the sharpness of resonance.`,
+    `<span class="eqb">I<sub>rms</sub> = <span class="frac"><span class="top">I₀</span><span class="bot">√2</span></span></span>The rms value produces the same heating effect as the AC over a complete cycle.`,
+    `<span class="eqb">cos φ = <span class="frac"><span class="top">R</span><span class="bot">Z</span></span></span>φ is the phase difference between voltage and current.`,
+    `A choke coil has large inductance and small resistance, so it reduces the current with negligible power loss; a resistor would dissipate significant power as heat.`,
+    `<span class="eqb">Z = <span class="sq"><span>R² + (X<sub>L</sub> − X<sub>C</sub>)²</span></span> = <span class="sq"><span>30² + 40²</span></span> = 50 Ω</span>`
+  ],
+  t3:[
+    `<span class="eqb">P<sub>av</sub> = V<sub>rms</sub> I<sub>rms</sub> cos 90° = 0</span>For a pure inductor, voltage leads current by 90°.`,
+    `<span class="eqb">Z = <span class="sq"><span>R² + (X<sub>L</sub> − X<sub>C</sub>)²</span></span></span>Resonance: <span class="eq">X<sub>L</sub> = X<sub>C</sub> → ω = <span class="frac"><span class="top">1</span><span class="bot"><span class="sq"><span>LC</span></span></span></span></span>, <span class="eq">Z = R</span> (minimum), <span class="eq">I</span> maximum.`,
+    `<span class="eqb">Z = <span class="sq"><span>30² + (50 − 10)²</span></span> = 50 Ω , &nbsp; I<sub>rms</sub> = <span class="frac"><span class="top">100</span><span class="bot">50</span></span> = 2 A</span><span class="eqb">P = I<sub>rms</sub>²R = 4 × 30 = 120 W</span>`,
+    `<span class="eqb">ωL = <span class="frac"><span class="top">1</span><span class="bot">ωC</span></span> &nbsp;⇒&nbsp; ω = <span class="frac"><span class="top">1</span><span class="bot"><span class="sq"><span>LC</span></span></span></span> , &nbsp; f<sub>r</sub> = <span class="frac"><span class="top">1</span><span class="bot">2π<span class="sq"><span>LC</span></span></span></span></span>`,
+    `<span class="eqb">X<sub>L</sub> = <span class="frac"><span class="top">V</span><span class="bot">I</span></span> = <span class="frac"><span class="top">220</span><span class="bot">0.25</span></span> = 880 Ω , &nbsp; R = 880 Ω</span><span class="eqb">Z = <span class="sq"><span>R² + X<sub>L</sub>²</span></span> = 880√2 Ω , &nbsp; I = <span class="frac"><span class="top">220</span><span class="bot">880√2</span></span> ≈ 0.177 A</span>`
+  ],
+  t5:[
+    `<span class="eqb">X<sub>L</sub> = ωL ∝ f , &nbsp; X<sub>C</sub> = <span class="frac"><span class="top">1</span><span class="bot">ωC</span></span> ∝ <span class="frac"><span class="top">1</span><span class="bot">f</span></span></span>Device <span class="eq">X</span> is an inductor (current lags <span class="eq">π/2</span>), <span class="eq">Y</span> is a resistor (in phase). <span class="eq">X<sub>L</sub> = R = 880 Ω</span>. In series: <span class="eq">Z = <span class="sq"><span>R² + X<sub>L</sub>²</span></span> = 880√2 Ω</span>, <span class="eq">I = 220/(880√2) ≈ 0.177 A</span>.`,
+    `<span class="eqb">V = <span class="sq"><span>V<sub>R</sub>² + (V<sub>L</sub> − V<sub>C</sub>)²</span></span> , &nbsp; Z = <span class="sq"><span>R² + (X<sub>L</sub> − X<sub>C</sub>)²</span></span></span>Resonance: <span class="eq">f<sub>r</sub> = <span class="frac"><span class="top">1</span><span class="bot">2π<span class="sq"><span>LC</span></span></span></span></span>, <span class="eq">I<sub>max</sub> = V/R</span>. Smaller <span class="eq">R</span> gives sharper, taller peak (<span class="eq">R₁ &lt; R₂</span> → higher peak for <span class="eq">R₁</span>).`,
+    `<span class="eqb">P = V<sub>rms</sub> I<sub>rms</sub> cos φ = I<sub>rms</sub>² R</span>For a pure inductor, <span class="eq">φ = 90°</span>, so <span class="eq">P = 0</span>.`,
+    `<span class="eqb">I = <span class="frac"><span class="top">V</span><span class="bot"><span class="sq"><span>R² + (ωL − 1/ωC)²</span></span></span></span></span>Resonance when <span class="eq">ωL = 1/ωC → I<sub>max</sub> = V/R</span>.`,
+    `<span class="eqb">ω = 2π × 50 ≈ 314 rad/s , &nbsp; X<sub>L</sub> ≈ 31.4 Ω , &nbsp; X<sub>C</sub> ≈ 318.3 Ω</span><span class="eqb">Z = <span class="sq"><span>20² + (31.4 − 318.3)²</span></span> ≈ 287.6 Ω , &nbsp; I ≈ 0.348 A</span><span class="eqb">cos φ = <span class="frac"><span class="top">R</span><span class="bot">Z</span></span> ≈ 0.0695</span>`
+  ],
+  c:[
+    `<span class="eqb">Z = <span class="sq"><span>30² + (50 − 10)²</span></span> = 50 Ω</span>`,
+    `<span class="eqb">I<sub>rms</sub> = <span class="frac"><span class="top">100</span><span class="bot">50</span></span> = 2 A , &nbsp; P = I<sub>rms</sub>²R = 4 × 30 = 120 W</span>`,
+    `<span class="eqb">cos φ = <span class="frac"><span class="top">R</span><span class="bot">Z</span></span> = <span class="frac"><span class="top">30</span><span class="bot">50</span></span> = 0.6</span>`,
+    `<span class="eq">I<sub>rms</sub> = 2 A , &nbsp; I<sub>peak</sub> = 2√2 ≈ 2.83 A</span>`,
+    `<span class="eqb">At resonance Z = R = 30 Ω &nbsp;⇒&nbsp; I = <span class="frac"><span class="top">100</span><span class="bot">30</span></span> ≈ 3.33 A</span>`
+  ]
+};
+
+Q[7].s = {
+  t2:[
+    `<span class="eqb">I<sub>d</sub> = ε₀ <span class="frac"><span class="top">dφ<sub>E</sub></span><span class="bot">dt</span></span></span>Displacement current arises due to a time-varying electric field.`,
+    `(i) EM waves are transverse. (ii) They travel with speed <span class="eq">c = 1/√(μ₀ε₀)</span> in vacuum. (iii) <span class="eq">E⃗, B⃗</span> and direction of propagation are mutually perpendicular.`,
+    `<span class="eqb">c = <span class="frac"><span class="top">1</span><span class="bot"><span class="sq"><span>μ₀ε₀</span></span></span></span> ≈ 3×10⁸ m/s</span>`,
+    `An accelerating charge is the source of electromagnetic waves.`,
+    `<span class="eqb">B₀ = <span class="frac"><span class="top">E₀</span><span class="bot">c</span></span> = <span class="frac"><span class="top">60</span><span class="bot">3×10⁸</span></span> = 2×10⁻⁷ T</span>`
+  ],
+  t3:[
+    `Properties: transverse, <span class="eq">c = 1/√(μ₀ε₀)</span>, <span class="eq">E ⊥ B ⊥</span> direction of propagation. From Maxwell's equations in free space, the wave equation gives speed <span class="eq">1/√(μ₀ε₀)</span>.`,
+    `<span class="eqb">(i) ∮E⃗·dA⃗ = <span class="frac"><span class="top">q</span><span class="bot">ε₀</span></span> &nbsp; (ii) ∮B⃗·dA⃗ = 0</span><span class="eqb">(iii) ∮E⃗·dl⃗ = −<span class="frac"><span class="top">dφ<sub>B</sub></span><span class="bot">dt</span></span> &nbsp; (iv) ∮B⃗·dl⃗ = μ₀I + μ₀ε₀<span class="frac"><span class="top">dφ<sub>E</sub></span><span class="bot">dt</span></span></span>`,
+    `<span class="eqb">B₀ = <span class="frac"><span class="top">E₀</span><span class="bot">c</span></span> = 2×10⁻⁷ T , &nbsp; f = <span class="frac"><span class="top">c</span><span class="bot">λ</span></span> = <span class="frac"><span class="top">3×10⁸</span><span class="bot">3</span></span> = 10⁸ Hz</span>`,
+    `Displacement current is the current-like quantity associated with a changing electric field. It makes Ampere's law consistent with charge conservation and predicts EM waves.`,
+    `The EM spectrum in order of increasing frequency: radio waves, microwaves, infrared, visible, ultraviolet, X-rays, gamma rays.`
+  ],
+  t5:[
+    `See t3 for the four Maxwell equations and their meanings.`,
+    `An oscillating electric charge produces an oscillating electric field, which produces an oscillating magnetic field, and so on. The coupled fields propagate as a transverse EM wave with <span class="eq">E⃗ × B⃗</span> along the direction of propagation.`,
+    `Regions: radio (communication), microwave (radar, ovens), infrared (remote controls, heating), visible (vision), UV (sterilisation), X-rays (medical imaging), gamma rays (cancer therapy).`,
+    `<span class="eqb"><span class="frac"><span class="top">∂²E</span><span class="bot">∂x²</span></span> = μ₀ε₀ <span class="frac"><span class="top">∂²E</span><span class="bot">∂t²</span></span> &nbsp;⇒&nbsp; v = <span class="frac"><span class="top">1</span><span class="bot"><span class="sq"><span>μ₀ε₀</span></span></span></span> = c</span>`,
+    `<span class="eqb">E = 50 sin(kx − ωt) , &nbsp; B = <span class="frac"><span class="top">E</span><span class="bot">c</span></span> = <span class="frac"><span class="top">50</span><span class="bot">3×10⁸</span></span> sin(kx − ωt) T</span>With <span class="eq">f = c/λ</span>.`
+  ],
+  c:[
+    `<span class="eqb">B₀ = <span class="frac"><span class="top">E₀</span><span class="bot">c</span></span> = <span class="frac"><span class="top">60</span><span class="bot">3×10⁸</span></span> = 2×10⁻⁷ T</span>`,
+    `<span class="eqb">f = <span class="frac"><span class="top">c</span><span class="bot">λ</span></span> = <span class="frac"><span class="top">3×10⁸</span><span class="bot">3</span></span> = 10⁸ Hz = 100 MHz</span>`,
+    `<span class="eq">T = <span class="frac"><span class="top">1</span><span class="bot">f</span></span> = 10⁻⁸ s</span>`,
+    `For propagation along <span class="eq">+x</span> and <span class="eq">E</span> along <span class="eq">+y</span>, <span class="eq">B</span> is along <span class="eq">+z</span> (since <span class="eq">E⃗ × B⃗</span> must be along <span class="eq">+x</span>).`,
+    `James Clerk Maxwell.`
+  ]
+};
+
+Q[8].s = {
+  t2:[
+    `<span class="eqb"><span class="frac"><span class="top">1</span><span class="bot">f</span></span> = (n − 1)(<span class="frac"><span class="top">1</span><span class="bot">R₁</span></span> − <span class="frac"><span class="top">1</span><span class="bot">R₂</span></span>)</span>`,
+    `<span class="eqb">sin C = <span class="frac"><span class="top">1</span><span class="bot">n</span></span></span>Total internal reflection occurs when light travels from denser to rarer medium at angle greater than the critical angle <span class="eq">C</span>.`,
+    `Due to atmospheric refraction, light from the sun bends towards the normal as it passes through layers of different density, so the sun is seen before it actually rises.`,
+    `For a real, inverted image of the same size, the object must be at the centre of curvature, i.e. at <span class="eq">2f = 20 cm</span> from the mirror.`,
+    `<span class="eqb">μ sin 60° = n<sub>medium</sub> sin 90° &nbsp;⇒&nbsp; n<sub>medium</sub> = <span class="frac"><span class="top">μ√3</span><span class="bot">2</span></span></span>At the first face incidence is normal (no deviation); at the second face incidence is <span class="eq">60°</span> and emergent ray grazes the face (<span class="eq">90°</span>).`
+  ],
+  t3:[
+    `<span class="eqb">n = <span class="frac"><span class="top">sin[(A + δ<sub>m</sub>)/2]</span><span class="bot">sin(A/2)</span></span></span>At minimum deviation <span class="eq">i = e</span> and <span class="eq">r₁ = r₂ = A/2</span>; <span class="eq">δ<sub>m</sub> = 2i − A</span>.`,
+    `<span class="eqb"><span class="frac"><span class="top">n₁</span><span class="bot">u</span></span> + <span class="frac"><span class="top">n₂</span><span class="bot">v</span></span> = <span class="frac"><span class="top">n₂ − n₁</span><span class="bot">R</span></span></span>`,
+    `<span class="eqb"><span class="frac"><span class="top">1</span><span class="bot">v</span></span> − <span class="frac"><span class="top">1</span><span class="bot">u</span></span> = <span class="frac"><span class="top">1</span><span class="bot">f</span></span> &nbsp;⇒&nbsp; <span class="frac"><span class="top">1</span><span class="bot">v</span></span> = <span class="frac"><span class="top">1</span><span class="bot">20</span></span> − <span class="frac"><span class="top">1</span><span class="bot">30</span></span> = <span class="frac"><span class="top">1</span><span class="bot">60</span></span></span><span class="eqb">v = 60 cm , &nbsp; m = <span class="frac"><span class="top">v</span><span class="bot">u</span></span> = −2</span>Real, inverted and magnified.`,
+    `When light goes from denser to rarer medium at an angle greater than the critical angle, it is totally reflected back into the denser medium. Applications: optical fibres, sparkling of diamonds.`,
+    `<span class="eqb"><span class="frac"><span class="top">1</span><span class="bot">v₀</span></span> = <span class="frac"><span class="top">1</span><span class="bot">f₀</span></span> + <span class="frac"><span class="top">1</span><span class="bot">u₀</span></span> = 1 − <span class="frac"><span class="top">1</span><span class="bot">1.2</span></span> = <span class="frac"><span class="top">1</span><span class="bot">6</span></span> &nbsp;⇒&nbsp; v₀ = 6 cm</span><span class="eqb">m₀ = <span class="frac"><span class="top">v₀</span><span class="bot">u₀</span></span> = 5 , &nbsp; M<sub>e</sub> = <span class="frac"><span class="top">D</span><span class="bot">f<sub>e</sub></span></span> = <span class="frac"><span class="top">25</span><span class="bot">2.5</span></span> = 10</span><span class="eqb">M = m₀M<sub>e</sub> = 50 , &nbsp; L = v₀ + f<sub>e</sub> = 8.5 cm</span>`
+  ],
+  t5:[
+    `<span class="eqb"><span class="frac"><span class="top">n₁</span><span class="bot">u</span></span> + <span class="frac"><span class="top">n₂</span><span class="bot">v</span></span> = <span class="frac"><span class="top">n₂ − n₁</span><span class="bot">R</span></span></span>`,
+    `<span class="eqb">n = <span class="frac"><span class="top">sin[(A + δ<sub>m</sub>)/2]</span><span class="bot">sin(A/2)</span></span></span>`,
+    `<span class="eqb">M = <span class="frac"><span class="top">L</span><span class="bot">f₀</span></span> · <span class="frac"><span class="top">D</span><span class="bot">f<sub>e</sub></span></span></span>Compound microscope: objective and eyepiece; <span class="eq">D = 25 cm</span>.`,
+    `<span class="eqb">M = <span class="frac"><span class="top">f₀</span><span class="bot">f<sub>e</sub></span></span> , &nbsp; L = f₀ + f<sub>e</sub></span>Astronomical telescope for final image at infinity.`,
+    `<span class="eqb">n = <span class="frac"><span class="top">sin 45°</span><span class="bot">sin 30°</span></span> = √2</span>In water, relative refractive index <span class="eq">n<sub>w</sub> = n / 1.333 ≈ 1.06</span>, so deviation changes.`
+  ],
+  c:[
+    `<span class="eq">v = 60 cm</span>`,
+    `Real, inverted and magnified.`,
+    `<span class="eq">m = v/u = −2</span>`,
+    `If <span class="eq">u = −10 cm</span> (inside focal length), the image becomes virtual, erect and magnified.`,
+    `Ray diagram: a ray parallel to the principal axis passes through the focus; a ray through the optical centre goes straight.`
+  ]
+};
+
+Q[9].s = {
+  t2:[
+    `Huygens' principle: every point on a wavefront acts as a secondary source of spherical secondary wavelets; the tangent to these wavelets gives the new wavefront.`,
+    `<span class="eq">Δφ = (2n + 1)π</span>For destructive interference.`,
+    `<span class="eqb">β = <span class="frac"><span class="top">λD</span><span class="bot">d</span></span></span>`,
+    `<span class="eqb">tan i<sub>p</sub> = n</span>`,
+    `<span class="eqb">β = <span class="frac"><span class="top">λD</span><span class="bot">d</span></span> = <span class="frac"><span class="top">600×10⁻⁹ × 1</span><span class="bot">10⁻³</span></span> = 6×10⁻⁴ m = 0.6 mm</span>`
+  ],
+  t3:[
+    `<span class="eqb">Δ = d sinθ ≈ <span class="frac"><span class="top">dx</span><span class="bot">D</span></span></span>Bright: <span class="eq">Δ = nλ → x = <span class="frac"><span class="top">nλD</span><span class="bot">d</span></span></span>; Dark: <span class="eq">Δ = (2n+1)λ/2</span>.`,
+    `<span class="eqb">a sinθ = nλ &nbsp;⇒&nbsp; angular width = <span class="frac"><span class="top">2λ</span><span class="bot">a</span></span></span>`,
+    `<span class="eqb">d = 20λ</span>(i) Central maximum: <span class="eq">θ = 0°</span>. (ii) Third-order: <span class="eq">d sinθ = 3λ → sinθ = 3/20 = 0.15 → θ ≈ 8.63°</span>.`,
+    `<span class="eqb">I = I₀ cos²θ</span>Malus's law: unpolarised light through a polariser becomes plane-polarised.`,
+    `Interference is due to superposition of two coherent waves from two sources; diffraction is due to superposition of secondary wavelets from different parts of the same wavefront.`
+  ],
+  t5:[
+    `<span class="eqb">a sinθ = nλ , &nbsp; angular width = <span class="frac"><span class="top">2λ</span><span class="bot">a</span></span></span>`,
+    `<span class="eqb">I = I₁ + I₂ + 2<span class="sq"><span>I₁I₂</span></span> cosφ</span>For equal intensities: <span class="eq">I = 4I₀ cos²(φ/2)</span>.`,
+    `<span class="eqb">Δ = <span class="frac"><span class="top">dx</span><span class="bot">D</span></span> , &nbsp; β = <span class="frac"><span class="top">λD</span><span class="bot">d</span></span></span>Bright at <span class="eq">x = nλD/d</span>, dark at <span class="eq">x = (2n+1)λD/(2d)</span>.`,
+    `<span class="eqb">tan i<sub>p</sub> = n</span>At the polarising angle, reflected light is completely polarised; scattered light is partially polarised.`,
+    `<span class="eqb">β = <span class="frac"><span class="top">λD</span><span class="bot">d</span></span> = 0.6 mm</span>Coincidence: <span class="eq">n₁λ₁ = n₂λ₂ → 600n₁ = 480n₂ → n₁/n₂ = 4/5</span>. Nearest coincidence at 4th bright fringe of 600 nm: <span class="eq">x = 4 × 0.6 = 2.4 mm</span>.`
+  ],
+  c:[
+    `<span class="eqb">β = <span class="frac"><span class="top">λD</span><span class="bot">d</span></span> = 0.6 mm</span>`,
+    `<span class="eq">x₃ = 3β = 1.8 mm</span>`,
+    `Fringe width doubles.`,
+    `<span class="eq">β′ = <span class="frac"><span class="top">3</span><span class="bot">4</span></span>β = 0.45 mm</span>In water <span class="eq">λ</span> decreases by a factor of <span class="eq">4/3</span>.`,
+    `Interference.`
+  ]
+};
+
+Q[10].s = {
+  t2:[
+    `Work function is the minimum energy required to eject an electron from the surface of a metal. Threshold frequency is the minimum frequency of incident light below which no photoelectric emission occurs.`,
+    `<span class="eqb">hν = φ₀ + K<sub>max</sub></span>Einstein's photoelectric equation.`,
+    `<span class="eqb">λ = <span class="frac"><span class="top">h</span><span class="bot">p</span></span> = <span class="frac"><span class="top">h</span><span class="bot">mv</span></span></span>`,
+    `The photoelectric effect is instantaneous because the energy of a photon is transferred to a single electron in a single collision, with no time lag.`,
+    `<span class="eqb">λ = <span class="frac"><span class="top">12.27</span><span class="bot"><span class="sq"><span>V</span></span></span></span> Å = <span class="frac"><span class="top">12.27</span><span class="bot"><span class="sq"><span>100</span></span></span></span> = 1.227 Å</span>`
+  ],
+  t3:[
+    `<span class="eqb">hν = φ₀ + K<sub>max</sub> , &nbsp; ν₀ = <span class="frac"><span class="top">φ₀</span><span class="bot">h</span></span></span>If <span class="eq">ν &lt; ν₀</span>, no emission. Emission is instantaneous because a photon transfers its energy to one electron in a single event.`,
+    `Laws: (i) For a given metal, emission occurs only if <span class="eq">ν &gt; ν₀</span>. (ii) The number of photoelectrons <span class="eq">∝</span> intensity. (iii) <span class="eq">K<sub>max</sub> ∝</span> frequency and is independent of intensity. (iv) Emission is instantaneous. All follow from <span class="eq">hν = φ₀ + K<sub>max</sub></span>.`,
+    `<span class="eq">λ = 1.227 Å</span>If <span class="eq">V → 4V</span>, <span class="eq">λ → λ/2 = 0.6135 Å</span>.`,
+    `Let initial mass <span class="eq">m</span>, speed <span class="eq">v</span>: <span class="eq">λ = h/(mv)</span>, <span class="eq">KE = ½mv²</span>. New speed <span class="eq">= 2v</span>, new <span class="eq">KE = 2 × ½mv² = mv²</span>. So <span class="eq">½m′(2v)² = mv² → 2m′v² = mv² → m′ = m/2</span>. <span class="eqb">λ′ = <span class="frac"><span class="top">h</span><span class="bot">m′ × 2v</span></span> = <span class="frac"><span class="top">h</span><span class="bot">(m/2)(2v)</span></span> = <span class="frac"><span class="top">h</span><span class="bot">mv</span></span> = λ</span>`,
+    `<span class="eqb">ν₀ = <span class="frac"><span class="top">φ₀</span><span class="bot">h</span></span> = <span class="frac"><span class="top">2×1.6×10⁻¹⁹</span><span class="bot">6.63×10⁻³⁴</span></span> ≈ 4.83×10¹⁴ Hz</span><span class="eqb">E = <span class="frac"><span class="top">hc</span><span class="bot">λ</span></span> = <span class="frac"><span class="top">1240</span><span class="bot">400</span></span> = 3.1 eV &nbsp;⇒&nbsp; K<sub>max</sub> = 3.1 − 2.0 = 1.1 eV</span>`
+  ],
+  t5:[
+    `<span class="eqb">hν = φ₀ + K<sub>max</sub></span>Graph of stopping potential <span class="eq">V₀</span> vs <span class="eq">ν</span> is a straight line with slope <span class="eq">h/e</span> and intercept <span class="eq">−φ₀/e</span> on the <span class="eq">V₀</span> axis.`,
+    `<span class="eqb">K = eV = <span class="frac"><span class="top">p²</span><span class="bot">2m</span></span> &nbsp;⇒&nbsp; p = <span class="sq"><span>2meV</span></span></span><span class="eqb">λ = <span class="frac"><span class="top">h</span><span class="bot">p</span></span> = <span class="frac"><span class="top">h</span><span class="bot"><span class="sq"><span>2meV</span></span></span></span> = <span class="frac"><span class="top">12.27</span><span class="bot"><span class="sq"><span>V</span></span></span></span> Å</span>`,
+    `Laws and their explanation via photon theory: each photon has energy <span class="eq">hν</span>; one photon ejects one electron; <span class="eq">K<sub>max</sub></span> depends on <span class="eq">ν</span>, not on intensity; number of electrons depends on intensity.`,
+    `<span class="eqb">K<sub>max</sub> = 5 − 2 = 3 eV , &nbsp; V₀ = <span class="frac"><span class="top">K<sub>max</sub></span><span class="bot">e</span></span> = 3 V</span><span class="eqb">p = <span class="sq"><span>2mK</span></span> ≈ 9.36×10⁻²⁵ kg m/s , &nbsp; λ = <span class="frac"><span class="top">h</span><span class="bot">p</span></span> ≈ 7.08 Å</span>`,
+    `<span class="eqb">K<sub>A</sub> = hν − <span class="frac"><span class="top">hν</span><span class="bot">2</span></span> = <span class="frac"><span class="top">hν</span><span class="bot">2</span></span> , &nbsp; K<sub>B</sub> = hν − <span class="frac"><span class="top">hν</span><span class="bot">3</span></span> = <span class="frac"><span class="top">2hν</span><span class="bot">3</span></span></span><span class="eqb"><span class="frac"><span class="top">K<sub>A</sub></span><span class="bot">K<sub>B</sub></span></span> = <span class="frac"><span class="top">1/2</span><span class="bot">2/3</span></span> = <span class="frac"><span class="top">3</span><span class="bot">4</span></span></span>`
+  ],
+  c:[
+    `<span class="eqb">λ = <span class="frac"><span class="top">12.27</span><span class="bot"><span class="sq"><span>100</span></span></span></span> = 1.227 Å</span>`,
+    `<span class="eq">If V → 4V, λ → λ/2 = 0.6135 Å</span>`,
+    `<span class="eqb">K = eV = 100 eV = 1.6×10⁻¹⁷ J , &nbsp; v = <span class="sq"><span><span class="frac"><span class="top">2K</span><span class="bot">m</span></span></span></span> ≈ 5.93×10⁶ m/s</span>`,
+    `100 eV.`,
+    `<span class="eq">φ₀ = hν₀</span>`
+  ]
+};
+
+Q[11].s = {
+  t2:[
+    `<span class="eqb">mvr = <span class="frac"><span class="top">nh</span><span class="bot">2π</span></span></span>Bohr's quantisation condition.`,
+    `The negative sign indicates that the electron is bound to the nucleus; energy must be supplied to remove it to infinity (where <span class="eq">E = 0</span>).`,
+    `Ionisation energy is the energy required to remove an electron from the ground state of a hydrogen atom to infinity. For hydrogen, it is <span class="eq">13.6 eV</span>.`,
+    `The Balmer series corresponds to transitions ending at <span class="eq">n = 2</span>. Its wavelengths lie in the visible region (about 400–700 nm).`,
+    `<span class="eqb">E = 13.6(<span class="frac"><span class="top">1</span><span class="bot">1²</span></span> − <span class="frac"><span class="top">1</span><span class="bot">3²</span></span>) = 13.6 × <span class="frac"><span class="top">8</span><span class="bot">9</span></span> ≈ 12.09 eV</span>Series: Lyman.`
+  ],
+  t3:[
+    `<span class="eqb"><span class="frac"><span class="top">1</span><span class="bot">λ</span></span> = R(<span class="frac"><span class="top">1</span><span class="bot">2²</span></span> − <span class="frac"><span class="top">1</span><span class="bot">3²</span></span>) = R · <span class="frac"><span class="top">5</span><span class="bot">36</span></span> &nbsp;⇒&nbsp; λ = <span class="frac"><span class="top">36</span><span class="bot">5R</span></span> ≈ 656.3 nm</span>`,
+    `<span class="eqb">E = 13.6(<span class="frac"><span class="top">1</span><span class="bot">1²</span></span> − <span class="frac"><span class="top">1</span><span class="bot">3²</span></span>) ≈ 12.09 eV</span>Series: Lyman.`,
+    `Limitations: (i) applies only to hydrogen-like atoms; (ii) cannot explain fine structure or Zeeman effect; (iii) violates the uncertainty principle; (iv) cannot explain intensities of spectral lines.`,
+    `<span class="eqb">r₁ = <span class="frac"><span class="top">h²ε₀</span><span class="bot">πme²</span></span> ≈ 0.53 Å</span>`,
+    `Energy levels: <span class="eq">E<sub>n</sub> = −13.6/n² eV</span>. Lyman series ends at <span class="eq">n = 1</span> (UV), Balmer at <span class="eq">n = 2</span> (visible), Paschen at <span class="eq">n = 3</span> (IR).`
+  ],
+  t5:[
+    `<span class="eqb">mvr = <span class="frac"><span class="top">nh</span><span class="bot">2π</span></span> , &nbsp; <span class="frac"><span class="top">mv²</span><span class="bot">r</span></span> = <span class="frac"><span class="top">kZe²</span><span class="bot">r²</span></span></span>Gives <span class="eq">E<sub>n</sub> = −13.6 Z²/n² eV</span> for hydrogen-like atoms.`,
+    `<span class="eqb">E₁ = −13.6 eV , E₂ = −3.4 eV , E₃ = −1.51 eV , E₄ = −0.85 eV</span>For <span class="eq">3 → 1</span>: <span class="eqb">ΔE = 13.6(1 − <span class="frac"><span class="top">1</span><span class="bot">9</span></span>) = 12.09 eV , &nbsp; λ = <span class="frac"><span class="top">1240</span><span class="bot">12.09</span></span> ≈ 102.6 nm</span>`,
+    `<span class="eq">Number of lines = <span class="frac"><span class="top">n(n − 1)</span><span class="bot">2</span></span> = 6</span>Longest wavelength: <span class="eq">4 → 3</span>. <span class="eqb"><span class="frac"><span class="top">1</span><span class="bot">λ</span></span> = R(<span class="frac"><span class="top">1</span><span class="bot">3²</span></span> − <span class="frac"><span class="top">1</span><span class="bot">4²</span></span>) = <span class="frac"><span class="top">7R</span><span class="bot">144</span></span> &nbsp;⇒&nbsp; λ ≈ 1875 nm</span>`,
+    `Limitations: (i) applies only to hydrogen-like atoms; (ii) cannot explain fine structure or Zeeman effect; (iii) violates the uncertainty principle; (iv) cannot explain intensities of spectral lines.`,
+    `<span class="eqb">E₃ − E₂ = 13.6(<span class="frac"><span class="top">1</span><span class="bot">4</span></span> − <span class="frac"><span class="top">1</span><span class="bot">9</span></span>) ≈ 1.89 eV , &nbsp; λ = <span class="frac"><span class="top">1240</span><span class="bot">1.89</span></span> ≈ 656 nm</span>`
+  ],
+  c:[
+    `<span class="eq">E = 12.09 eV</span>`,
+    `Lyman series.`,
+    `<span class="eqb">λ = <span class="frac"><span class="top">hc</span><span class="bot">E</span></span> = <span class="frac"><span class="top">1240</span><span class="bot">12.09</span></span> ≈ 102.6 nm</span>`,
+    `<span class="eq">E₃ = −13.6/9 ≈ −1.51 eV</span>`,
+    `13.6 eV.`
+  ]
+};
+
+Q[12].s = {
+  t2:[
+    `Mass defect: <span class="eq">Δm = (Zm<sub>p</sub> + Nm<sub>n</sub>) − M<sub>nucleus</sub></span>. Binding energy: <span class="eq">BE = Δm c²</span>.`,
+    `Half-life is the time in which half of the radioactive nuclei in a sample decay.`,
+    `<span class="eqb">ρ = <span class="frac"><span class="top">A m<sub>p</sub></span><span class="bot"><span class="frac"><span class="top">4</span><span class="bot">3</span></span>πR₀³A</span></span> = <span class="frac"><span class="top">3m<sub>p</sub></span><span class="bot">4πR₀³</span></span></span>Independent of <span class="eq">A</span> because <span class="eq">R ∝ A<sup>1/3</sup></span>.`,
+    `<span class="eqb"><span class="frac"><span class="top">R₁</span><span class="bot">R₂</span></span> = (<span class="frac"><span class="top">A₁</span><span class="bot">A₂</span></span>)<sup>1/3</sup> = (<span class="frac"><span class="top">27</span><span class="bot">64</span></span>)<sup>1/3</sup> = <span class="frac"><span class="top">3</span><span class="bot">4</span></span></span>`,
+    `<span class="eqb">N = N₀(<span class="frac"><span class="top">1</span><span class="bot">2</span></span>)<sup>t/T</sup> = 80(<span class="frac"><span class="top">1</span><span class="bot">2</span></span>)³ = 10 g</span>`
+  ],
+  t3:[
+    `<span class="eqb"><span class="frac"><span class="top">dN</span><span class="bot">dt</span></span> = −λN &nbsp;⇒&nbsp; N = N₀e<sup>−λt</sup></span>`,
+    `Binding energy per nucleon increases with mass number up to <span class="eq">A ≈ 56 (Fe)</span>, then decreases. Fission of heavy nuclei and fusion of light nuclei both move towards higher binding energy per nucleon, releasing energy.`,
+    `<span class="eq">After 30 days (3 half-lives): N = 80/8 = 10 g</span>. For <span class="eq">5 g</span>: <span class="eq">80 → 5 is a factor of 16 = 2⁴</span>, so 4 half-lives <span class="eq">= 40 days</span>.`,
+    `Fission: heavy nucleus splits into lighter nuclei releasing energy (U-235). Fusion: light nuclei combine releasing energy (sun).<br><span class="eqb">N = <span class="frac"><span class="top">1000</span><span class="bot">239</span></span> × 6.02×10²³ ≈ 2.52×10²⁴ atoms</span><span class="eqb">E = 2.52×10²⁴ × 180 MeV ≈ 4.54×10²⁶ MeV ≈ 7.27×10¹³ J</span>`,
+    `<span class="eqb">E = Δm c²</span>Although proton and neutron numbers are conserved, the total mass of products is slightly less than reactants. The mass difference (mass defect) appears as energy according to <span class="eq">E = Δm c²</span>, released as kinetic energy of products.`
+  ],
+  t5:[
+    `<span class="eqb">BE/A</span> curve rises to a maximum near Fe-56 and then falls. Fission and fusion both release energy because the products have higher <span class="eq">BE/A</span>.`,
+    `<span class="eqb"><span class="frac"><span class="top">dN</span><span class="bot">dt</span></span> = −λN &nbsp;⇒&nbsp; N = N₀e<sup>−λt</sup></span>At <span class="eq">t = T, N = N₀/2 → <span class="frac"><span class="top">1</span><span class="bot">2</span></span> = e<sup>−λT</sup> → T = <span class="frac"><span class="top">ln 2</span><span class="bot">λ</span></span> = <span class="frac"><span class="top">0.693</span><span class="bot">λ</span></span></span>`,
+    `Nuclear reactor: fuel rods (U-235), moderator (graphite/heavy water) to slow neutrons, control rods (cadmium/boron) to absorb neutrons, coolant to carry away heat, and shielding. Chain reaction is controlled at criticality.`,
+    `<span class="eq">α</span>-decay: emits an <span class="eq">α</span>-particle (He nucleus), <span class="eq">A</span> decreases by 4, <span class="eq">Z</span> by 2. <span class="eq">β</span>-decay: emits an electron/positron, <span class="eq">Z</span> changes by <span class="eq">±1</span>. <span class="eq">γ</span>-decay: emission of high-energy photon, <span class="eq">A</span> and <span class="eq">Z</span> unchanged.`,
+    `After 30 days (3 half-lives): <span class="eq">N = 80/8 = 10 g</span>. To reach <span class="eq">5 g</span> requires 4 half-lives <span class="eq">= 40 days</span>.`
+  ],
+  c:[
+    `10 g.`,
+    `40 days.`,
+    `<span class="eq">λ = 0.693/10 = 0.0693 day⁻¹</span>`,
+    `3 half-lives.`,
+    `Gamma radiation.`
+  ]
+};
+
+Q[13].s = {
+  t2:[
+    `Intrinsic semiconductor: pure semiconductor (Si, Ge) with equal numbers of electrons and holes. Extrinsic: doped with trivalent (p-type) or pentavalent (n-type) impurities.`,
+    `A p-n junction is formed when a p-type and an n-type semiconductor are joined; a depletion region with a barrier potential forms at the interface.`,
+    `A Zener diode is heavily doped so that the depletion region is very thin and the breakdown voltage is low, allowing it to operate as a voltage regulator.`,
+    `A rectifier converts alternating current into direct current using the unidirectional conduction of a p-n junction diode.`,
+    `<span class="eqb">I = <span class="frac"><span class="top">V − V<sub>B</sub></span><span class="bot">R</span></span> = <span class="frac"><span class="top">5 − 0.7</span><span class="bot">430</span></span> ≈ 0.01 A = 10 mA</span>`
+  ],
+  t3:[
+    `Forward bias: p-side to positive, n-side to negative; depletion width decreases, current flows (mA). Reverse bias: p-side to negative, n-side to positive; depletion width increases, only small leakage current (μA). V–I graph: exponential rise in forward bias beyond <span class="eq">0.7 V</span> (Si); nearly zero in reverse bias until breakdown.`,
+    `When a p-n junction is formed, electrons diffuse from n to p and holes from p to n, leaving behind immobile ions and creating a depletion region and a barrier potential. In forward bias the barrier is reduced and current flows; in reverse bias the barrier increases and only a small leakage current flows.`,
+    `<span class="eq">I = (5 − 0.7)/430 ≈ 10 mA</span>. In reverse bias the diode does not conduct (only a tiny leakage current), so the current is nearly zero.`,
+    `Full-wave rectifier: two diodes and a centre-tapped transformer (or four diodes in a bridge). Both half-cycles are rectified, giving a pulsating DC with twice the frequency of the input.`,
+    `AND: output 1 only when both inputs are 1. OR: output 1 when at least one input is 1. NOT: output is the complement of the input. NAND: complement of AND. NOR: complement of OR.`
+  ],
+  t5:[
+    `See t3: depletion region formation, barrier potential, and V–I characteristics (exponential rise in forward bias, small leakage then breakdown in reverse bias).`,
+    `Half-wave rectifier: circuit with a diode and load resistor. Input is a sine wave; output has only positive half-cycles. Waveforms show the input and the pulsating output.`,
+    `Full-wave rectifier: centre-tapped transformer with two diodes (or bridge with four diodes). Both half-cycles appear in the same direction across the load. Output frequency is twice the input frequency.`,
+    `Zener voltage regulator: a Zener diode is connected in reverse bias across the load, with a series resistor. As the input or load varies, the Zener maintains a constant voltage across the load.`,
+    `<span class="eq">I = (5 − 0.7)/430 ≈ 10 mA</span>. In reverse bias, the diode is off (only leakage current), so the current is nearly zero; the diode acts as an open switch.`
+  ],
+  c:[
+    `<span class="eq">I = (5 − 0.7)/430 ≈ 10 mA</span>`,
+    `Current becomes nearly zero (only a tiny leakage current).`,
+    `<span class="eqb">R<sub>diode</sub> = <span class="frac"><span class="top">V<sub>B</sub></span><span class="bot">I</span></span> ≈ <span class="frac"><span class="top">0.7</span><span class="bot">0.01</span></span> = 70 Ω</span>`,
+    `Very high (order of MΩ).`,
+    `Silicon (or germanium).`
+  ]
+};
+
+/* ============================================================
+   FULL MOCK TEST — Sample Question Paper 02 (70 Marks, 33 Qs)
+   ============================================================ */
+const MOCK_SECTIONS = [
+  {
+    title: "Section A · Q1–Q12 · MCQ (1 Mark each)",
+    type: "mcq",
+    items: [
+      {q:`Three charges <span class="eq">q, −q</span> and <span class="eq">q₀</span> are placed as shown: <span class="eq">q</span> at <span class="eq">(a, 0)</span>, <span class="eq">−q</span> at <span class="eq">(0, a)</span>, and <span class="eq">q₀</span> at origin <span class="eq">O</span>. The magnitude of the net force on <span class="eq">q₀</span> is <span class="eq">(K = <span class="frac"><span class="top">1</span><span class="bot">4πε₀</span></span>)</span>:`,
+       o:[`0`,`<span class="eq"><span class="frac"><span class="top">2Kqq₀</span><span class="bot">a²</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">√2 Kqq₀</span><span class="bot">a²</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">1</span><span class="bot">√2</span></span><span class="frac"><span class="top">Kqq₀</span><span class="bot">a²</span></span></span>`],a:2,
+       s:`F from <span class="eq">q</span> at <span class="eq">(a, 0) = Kqq₀/a²</span> along <span class="eq">−x</span>; F from <span class="eq">−q</span> at <span class="eq">(0, a) = Kqq₀/a²</span> along <span class="eq">+y</span>. Perpendicular vectors: <span class="eqb">F<sub>net</sub> = <span class="sq"><span>(Kqq₀/a²)² + (Kqq₀/a²)²</span></span> = <span class="frac"><span class="top">√2 Kqq₀</span><span class="bot">a²</span></span></span>`},
+      {q:`A charge <span class="eq">Q</span> is placed at the centre of a cube. The electric flux through one of its faces is:`,
+       o:[`<span class="eq"><span class="frac"><span class="top">Q</span><span class="bot">ε₀</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">Q</span><span class="bot">6ε₀</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">Q</span><span class="bot">8ε₀</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">Q</span><span class="bot">3ε₀</span></span></span>`],a:1,
+       s:`Total flux <span class="eq">φ = Q/ε₀</span>. By symmetry, each of the 6 faces gets <span class="eqb">φ<sub>face</sub> = <span class="frac"><span class="top">Q</span><span class="bot">6ε₀</span></span></span>`},
+      {q:`Four charges <span class="eq">−q, −q, +q, +q</span> are placed at the corners of a square of side <span class="eq">2L</span>. The electric potential at point <span class="eq">A</span> midway between the two <span class="eq">+q</span> charges is:`,
+       o:[`<span class="eq"><span class="frac"><span class="top">1</span><span class="bot">4πε₀</span></span><span class="frac"><span class="top">2q</span><span class="bot">L</span></span>(1 − <span class="frac"><span class="top">1</span><span class="bot">√5</span></span>)</span>`,`<span class="eq"><span class="frac"><span class="top">1</span><span class="bot">4πε₀</span></span><span class="frac"><span class="top">2q</span><span class="bot">L</span></span>(1 + <span class="frac"><span class="top">1</span><span class="bot">√5</span></span>)</span>`,`<span class="eq"><span class="frac"><span class="top">1</span><span class="bot">4πε₀</span></span><span class="frac"><span class="top">q</span><span class="bot">2L</span></span>(1 − <span class="frac"><span class="top">1</span><span class="bot">√5</span></span>)</span>`,`zero`],a:0,
+       s:`Point <span class="eq">A</span> is midway between the two <span class="eq">+q</span> charges, distance <span class="eq">L</span> from each. <span class="eqb">V = <span class="frac"><span class="top">1</span><span class="bot">4πε₀</span></span>[<span class="frac"><span class="top">q</span><span class="bot">L</span></span> + <span class="frac"><span class="top">q</span><span class="bot">L</span></span> − <span class="frac"><span class="top">q</span><span class="bot"><span class="sq"><span>L² + (2L)²</span></span></span></span> − <span class="frac"><span class="top">q</span><span class="bot"><span class="sq"><span>L² + (2L)²</span></span></span></span>]</span><span class="eqb">V = <span class="frac"><span class="top">1</span><span class="bot">4πε₀</span></span> · <span class="frac"><span class="top">2q</span><span class="bot">L</span></span>(1 − <span class="frac"><span class="top">1</span><span class="bot">√5</span></span>)</span>`},
+      {q:`If <span class="eq">n, e, τ, m</span> have their usual meanings, the resistance of a wire of length <span class="eq">l</span> and cross-sectional area <span class="eq">A</span> is:`,
+       o:[`<span class="eq"><span class="frac"><span class="top">ne²A</span><span class="bot">2mτl</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">ml</span><span class="bot">ne²τA</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">mτA</span><span class="bot">ne²l</span></span></span>`,`<span class="eq"><span class="frac"><span class="top">neτA</span><span class="bot">2ml</span></span></span>`],a:1,
+       s:`<span class="eqb">I = neAv<sub>d</sub> , &nbsp; v<sub>d</sub> = <span class="frac"><span class="top">eEτ</span><span class="bot">m</span></span> , &nbsp; E = <span class="frac"><span class="top">V</span><span class="bot">l</span></span></span><span class="eqb">R = <span class="frac"><span class="top">V</span><span class="bot">I</span></span> = <span class="frac"><span class="top">ml</span><span class="bot">ne²τA</span></span></span>`},
+      {q:`A current of <span class="eq">10 A</span> is flowing from east to west in a long straight wire on a horizontal table. The magnetic field at a distance of <span class="eq">10 cm</span> due north on the table is:`,
+       o:[`<span class="eq">2×10⁻⁵ T</span>, downwards`,`<span class="eq">2×10⁻⁵ T</span>, upwards`,`<span class="eq">4×10⁻⁵ T</span>, downwards`,`<span class="eq">4×10⁻⁵ T</span>, upwards`],a:1,
+       s:`<span class="eqb">B = <span class="frac"><span class="top">μ₀I</span><span class="bot">2πr</span></span> = <span class="frac"><span class="top">2×10⁻⁷ × 10</span><span class="bot">0.1</span></span> = 2×10⁻⁵ T</span>Current is westward, point is north; by right-hand rule, <span class="eq">B</span> is upwards.`},
+      {q:`If the number of turns in a solenoid becomes doubled, its self-inductance will become:`,
+       o:[`double`,`halved`,`four times`,`unchanged`],a:2,
+       s:`<span class="eqb">L = <span class="frac"><span class="top">μ₀N²A</span><span class="bot">l</span></span> ∝ N²</span>Doubling <span class="eq">N</span> gives 4 times <span class="eq">L</span>.`},
+      {q:`The impedance of a series L-C-R circuit is:`,
+       o:[`<span class="eq">R + X<sub>L</sub> + X<sub>C</sub></span>`,`<span class="eq">√(1/X<sub>C</sub>² + 1/X<sub>L</sub>² + R²)</span>`,`<span class="eq">√(X<sub>L</sub>² − X<sub>C</sub>² + R²)</span>`,`<span class="eq">√(R² + (X<sub>L</sub> − X<sub>C</sub>)²)</span>`],a:3,
+       s:`<span class="eqb">Z = <span class="sq"><span>R² + (X<sub>L</sub> − X<sub>C</sub>)²</span></span></span>Phasor sum of <span class="eq">V<sub>R</sub>, V<sub>L</sub></span> and <span class="eq">V<sub>C</sub></span>.`},
+      {q:`Total energy density of electromagnetic waves in vacuum is given by:`,
+       o:[`<span class="eq">½·E²/ε₀ + B²/2μ₀</span>`,`<span class="eq">½ε₀E² + ½μ₀B²</span>`,`<span class="eq">(E² + B²)/c</span>`,`<span class="eq">½ε₀E² + B²/2μ₀</span>`],a:3,
+       s:`<span class="eqb">u = <span class="frac"><span class="top">1</span><span class="bot">2</span></span>ε₀E² + <span class="frac"><span class="top">B²</span><span class="bot">2μ₀</span></span></span>In vacuum both parts are equal.`},
+      {q:`Two coherent sources <span class="eq">S₁</span> and <span class="eq">S₂</span> emit light of wavelength <span class="eq">λ</span> in phase. <span class="eq">S₁</span> and <span class="eq">S₂</span> are separated by <span class="eq">2λ</span> along the horizontal, and the screen is at distance <span class="eq">D</span> from <span class="eq">S₂</span>. The distance <span class="eq">OP</span> so that intensity at <span class="eq">P</span> equals that at <span class="eq">O</span> is:`,
+       o:[`<span class="eq">D√2</span>`,`<span class="eq">D/2</span>`,`<span class="eq">D√3</span>`,`<span class="eq">D/√3</span>`],a:3,
+       s:`Path difference at <span class="eq">O</span> is <span class="eq">2λ</span> (constructive). For the next constructive at <span class="eq">P</span>: path difference <span class="eq">= 3λ</span>. Geometry gives <span class="eqb">OP = <span class="frac"><span class="top">D</span><span class="bot">√3</span></span></span>`},
+      {q:`Photons of frequency <span class="eq">ν</span> are incident on metals <span class="eq">A</span> and <span class="eq">B</span> of threshold frequencies <span class="eq">ν/2</span> and <span class="eq">ν/3</span> respectively. The ratio of maximum kinetic energies of emitted electrons from <span class="eq">A</span> to <span class="eq">B</span> is:`,
+       o:[`2 : 3`,`3 : 4`,`1 : 3`,`<span class="eq">√3 : √2</span>`],a:1,
+       s:`<span class="eqb">K<sub>A</sub> = hν − <span class="frac"><span class="top">hν</span><span class="bot">2</span></span> = <span class="frac"><span class="top">hν</span><span class="bot">2</span></span> , &nbsp; K<sub>B</sub> = hν − <span class="frac"><span class="top">hν</span><span class="bot">3</span></span> = <span class="frac"><span class="top">2hν</span><span class="bot">3</span></span></span><span class="eqb">K<sub>A</sub> : K<sub>B</sub> = <span class="frac"><span class="top">1/2</span><span class="bot">2/3</span></span> = 3 : 4</span>`},
+      {q:`Given <span class="eq">m(⁵⁶₂₆Fe) = 55.934939u</span>, <span class="eq">m<sub>p</sub> = 1.007825u</span>, <span class="eq">m<sub>n</sub> = 1.00865u</span>. The binding energy per nucleon of <span class="eq">Fe</span> is:`,
+       o:[`8.790 MeV`,`7.75 MeV`,`7.5 MeV`,`Data insufficient`],a:0,
+       s:`<span class="eqb">Δm = [26m<sub>p</sub> + 30m<sub>n</sub>] − M<sub>Fe</sub></span><span class="eqb">= [26(1.007825) + 30(1.00865)] − 55.934939 ≈ 0.5278 u</span><span class="eqb">BE = 0.5278 × 931.5 ≈ 491.7 MeV , &nbsp; BE/A ≈ <span class="frac"><span class="top">491.7</span><span class="bot">56</span></span> ≈ 8.79 MeV</span>`},
+      {q:`The ratio of the nuclear densities of two nuclei having mass numbers <span class="eq">64</span> and <span class="eq">125</span> is:`,
+       o:[`<span class="eq">64/125</span>`,`<span class="eq">4/5</span>`,`<span class="eq">5/4</span>`,`<span class="eq">1</span>`],a:3,
+       s:`Nuclear density is independent of mass number: <span class="eqb">ρ = <span class="frac"><span class="top">3m<sub>p</sub></span><span class="bot">4πR₀³</span></span></span>So ratio <span class="eq">= 1 : 1</span>.`}
+    ]
+  },
+  {
+    title: "Section A · Q13–Q16 · Assertion–Reason (1 Mark each)",
+    type: "mcq",
+    items: [
+      {q:`Assertion: A ray of light incident along the normal to a plane mirror retraces its path after reflection. Reason: A ray of light along the normal has angle of incidence as <span class="eq">π/2</span> and hence it retraces its own path.`,
+       o:[`Both A and R are true, R explains A`,`Both A and R are true, R does not explain A`,`A is true, R is false`,`A is false, R is true`],a:2,
+       s:`The assertion is true: a ray along the normal has <span class="eq">i = 0°</span> and retraces its path. The reason is false because the angle of incidence is <span class="eq">0°</span>, not <span class="eq">π/2</span>.`},
+      {q:`Assertion: In a compound microscope, the objective lens is taken as of small focal length. Reason: This increases the magnifying power of the microscope.`,
+       o:[`Both A and R are true, R explains A`,`Both A and R are true, R does not explain A`,`A is true, R is false`,`A is false, R is true`],a:0,
+       s:`<span class="eqb">M = <span class="frac"><span class="top">L</span><span class="bot">f₀</span></span> · <span class="frac"><span class="top">D</span><span class="bot">f<sub>e</sub></span></span></span>Smaller <span class="eq">f₀</span> gives larger magnification, so both are true and R correctly explains A.`},
+      {q:`Assertion: If a point charge is revolved in a circle around another charge as the centre, the work done by the electric field will be zero. Reason: Work done is equal to the dot product of force and displacement.`,
+       o:[`Both A and R are true, R explains A`,`Both A and R are true, R does not explain A`,`A is true, R is false`,`A is false, R is true`],a:0,
+       s:`The path is equipotential (circular), so <span class="eq">W = 0</span>. Also <span class="eq">W = F⃗·d⃗ = Fd cos 90° = 0</span>, so R explains A.`},
+      {q:`Assertion: On increasing the current sensitivity of a galvanometer by increasing the number of turns, voltage sensitivity may not necessarily increase. Reason: The resistance of the coil of the galvanometer increases on increasing the number of turns.`,
+       o:[`Both A and R are true, R explains A`,`Both A and R are true, R does not explain A`,`A is true, R is false`,`A is false, R is true`],a:0,
+       s:`Current sensitivity <span class="eq">I<sub>s</sub> = NAB/k</span> increases with <span class="eq">N</span>, but resistance <span class="eq">R ∝ N</span> also increases, so voltage sensitivity <span class="eq">V<sub>s</sub> = NAB/(kR)</span> may not increase. R explains A.`}
+    ]
+  },
+  {
+    title: "Section B · Q17–Q21 · 2 Marks each",
+    type: "subjective",
+    marks: 2,
+    items: [
+      {q:`Find the ratio of radii of two nuclei of mass numbers <span class="eq">27</span> and <span class="eq">64</span>, respectively.`,
+       s:`<span class="eqb">R = R₀A<sup>1/3</sup> &nbsp;⇒&nbsp; <span class="frac"><span class="top">R₁</span><span class="bot">R₂</span></span> = (<span class="frac"><span class="top">A₁</span><span class="bot">A₂</span></span>)<sup>1/3</sup> = (<span class="frac"><span class="top">27</span><span class="bot">64</span></span>)<sup>1/3</sup> = <span class="frac"><span class="top">3</span><span class="bot">4</span></span></span>`},
+      {q:`If both the numbers of protons and neutrons are conserved in the nuclear reaction <span class="eq">₆C¹² + ₆C¹² → ₁₀Ne²⁰ + ₂He⁴</span>, in what way is mass converted into energy? Explain.`,
+       s:`The total mass of the products is slightly less than the total mass of the reactants. The mass difference (mass defect) is converted into energy according to <span class="eqb">E = Δm c²</span> and appears as kinetic energy of the products.`},
+      {q:`Draw the circuit diagram of a p-n junction diode in (i) forward biasing and (ii) reverse biasing. Also draw its I–V characteristics in the two cases.`,
+       s:`Forward bias: p-side connected to +, n-side to −; current increases exponentially beyond barrier potential (<span class="eq">≈ 0.7 V</span> for Si). Reverse bias: p-side to −, n-side to +; only small leakage current (μA) flows until breakdown.`},
+      {q:`Two electric heaters have power ratings <span class="eq">P₁</span> and <span class="eq">P₂</span> at voltage <span class="eq">V</span>. They are connected in series to a DC source of voltage <span class="eq">V</span>. Find the power consumed by the combination. Will they consume the same power if connected in parallel across the same source?`,
+       s:`<span class="eqb">R₁ = <span class="frac"><span class="top">V²</span><span class="bot">P₁</span></span> , &nbsp; R₂ = <span class="frac"><span class="top">V²</span><span class="bot">P₂</span></span></span><span class="eqb">R<sub>s</sub> = R₁ + R₂ = V²(<span class="frac"><span class="top">1</span><span class="bot">P₁</span></span> + <span class="frac"><span class="top">1</span><span class="bot">P₂</span></span>) = <span class="frac"><span class="top">V²(P₁ + P₂)</span><span class="bot">P₁P₂</span></span></span><span class="eqb">P<sub>s</sub> = <span class="frac"><span class="top">V²</span><span class="bot">R<sub>s</sub></span></span> = <span class="frac"><span class="top">P₁P₂</span><span class="bot">P₁ + P₂</span></span></span>In parallel, each heater gets full <span class="eq">V</span>, so powers are <span class="eq">P₁</span> and <span class="eq">P₂</span> — not the same unless <span class="eq">P₁ = P₂</span>.`},
+      {q:`A ray of light is incident normally on one face of an equilateral glass prism of refractive index <span class="eq">μ</span>. When the prism is completely immersed in a transparent medium, it is observed that the emergent ray just grazes the adjacent face. Find the refractive index of the medium.`,
+       s:`At the first face, incidence is normal → no refraction. At the second face, angle of incidence <span class="eq">= 60°</span>. Emergent ray grazes the face → angle of refraction <span class="eq">= 90°</span>. By Snell's law: <span class="eqb">μ sin 60° = n<sub>medium</sub> sin 90° &nbsp;⇒&nbsp; n<sub>medium</sub> = <span class="frac"><span class="top">μ√3</span><span class="bot">2</span></span></span>`}
+    ]
+  },
+  {
+    title: "Section C · Q22–Q28 · 3 Marks each",
+    type: "subjective",
+    marks: 3,
+    items: [
+      {q:`(a) Differentiate between nuclear fission and fusion. (b) The fission properties of <span class="eq">⁹⁴Pu²³⁹</span> are similar to <span class="eq">⁹²U²³⁵</span>. How much energy (in MeV) is released if all the atoms in <span class="eq">1 kg</span> of pure <span class="eq">⁹⁴Pu²³⁹</span> undergo fission? Average energy released per fission <span class="eq">= 180 MeV</span>.`,
+       s:`(a) Fission: a heavy nucleus splits into two lighter nuclei with release of energy. Fusion: two light nuclei combine to form a heavier nucleus with release of energy.<br>(b) <span class="eqb">N = <span class="frac"><span class="top">1000</span><span class="bot">239</span></span> × 6.02×10²³ ≈ 2.52×10²⁴ atoms</span><span class="eqb">E = 2.52×10²⁴ × 180 MeV ≈ 4.54×10²⁶ MeV</span>`},
+      {q:`(a) (i) Define mutual inductance. Write its SI unit. (ii) Derive an expression for the mutual inductance of a system of two long co-axial solenoids of same length <span class="eq">l</span>, having turns <span class="eq">N₁, N₂</span> and of radii <span class="eq">r₁</span> and <span class="eq">r₂ (&gt; r₁)</span>. OR (b) What are ferromagnetic materials? Explain ferromagnetism with the help of suitable diagrams, using the concept of magnetic domain.`,
+       s:`(a)(i) Mutual inductance is the property by which a changing current in one coil induces an emf in a neighbouring coil. SI unit: henry (H).<br>(ii) For two coaxial solenoids: <span class="eqb">M = <span class="frac"><span class="top">μ₀N₁N₂A</span><span class="bot">l</span></span> = μ₀n₁n₂Al</span>(b) Ferromagnetic materials are strongly attracted by magnets and retain magnetism (e.g. iron). Domain theory: each domain has spontaneous magnetisation; in a field domains align, giving strong magnetisation.`},
+      {q:`Find the current in branch <span class="eq">BM</span> in the network shown (emfs <span class="eq">10E</span> and <span class="eq">6E</span>; resistances <span class="eq">3R, 4R, 2R, R</span>).`,
+       s:`Apply Kirchhoff's junction and loop rules to the network. Assign currents and solve the loop equations to obtain the current in branch <span class="eq">BM</span>.`},
+      {q:`Two coils having self-inductances <span class="eq">L₁ = 5 mH</span> and <span class="eq">L₂ = 1 mH</span>. The current in the coil is increasing at the same constant rate at a certain instant and the power supplied to the coils is also the same. Find the ratio of (i) induced voltages, (ii) currents, (iii) energy stored in two coils at that instant.`,
+       s:`Same <span class="eq">dI/dt</span> and same power <span class="eq">P = VI</span>: <span class="eqb"><span class="frac"><span class="top">V₁</span><span class="bot">V₂</span></span> = <span class="frac"><span class="top">L₁</span><span class="bot">L₂</span></span> = <span class="frac"><span class="top">5</span><span class="bot">1</span></span></span><span class="eqb"><span class="frac"><span class="top">I₁</span><span class="bot">I₂</span></span> = <span class="frac"><span class="top">V₂</span><span class="bot">V₁</span></span> = <span class="frac"><span class="top">1</span><span class="bot">5</span></span></span><span class="eqb"><span class="frac"><span class="top">U₁</span><span class="bot">U₂</span></span> = <span class="frac"><span class="top">½L₁I₁²</span><span class="bot">½L₂I₂²</span></span> = <span class="frac"><span class="top">5 × (1/25)</span><span class="bot">1 × 1</span></span> = <span class="frac"><span class="top">1</span><span class="bot">5</span></span></span>`},
+      {q:`A compound microscope has an objective of focal length <span class="eq">1 cm</span> and an eyepiece of focal length <span class="eq">2.5 cm</span>. An object has to be placed at a distance of <span class="eq">1.2 cm</span> away from the objective for normal adjustment. Determine the angular magnification and length of microscope tube.`,
+       s:`<span class="eqb"><span class="frac"><span class="top">1</span><span class="bot">v₀</span></span> = <span class="frac"><span class="top">1</span><span class="bot">f₀</span></span> + <span class="frac"><span class="top">1</span><span class="bot">u₀</span></span> = 1 − <span class="frac"><span class="top">1</span><span class="bot">1.2</span></span> = <span class="frac"><span class="top">1</span><span class="bot">6</span></span> &nbsp;⇒&nbsp; v₀ = 6 cm</span><span class="eqb">m₀ = <span class="frac"><span class="top">v₀</span><span class="bot">u₀</span></span> = 5 , &nbsp; M<sub>e</sub> = <span class="frac"><span class="top">D</span><span class="bot">f<sub>e</sub></span></span> = <span class="frac"><span class="top">25</span><span class="bot">2.5</span></span> = 10</span><span class="eqb">M = m₀M<sub>e</sub> = 50 , &nbsp; L = v₀ + f<sub>e</sub> = 8.5 cm</span>`},
+      {q:`Distance between the slits in YDSE is <span class="eq">d = 20λ</span>, where <span class="eq">λ</span> is the wavelength of light used. Find the angle <span class="eq">θ</span> where (i) central maximum (zero path difference) is obtained, (ii) third-order maximum is obtained.`,
+       s:`(i) Central maximum: <span class="eq">θ = 0°</span>.<br>(ii) Third-order maximum: <span class="eqb">d sinθ = 3λ &nbsp;⇒&nbsp; 20λ sinθ = 3λ &nbsp;⇒&nbsp; sinθ = <span class="frac"><span class="top">3</span><span class="bot">20</span></span> = 0.15</span><span class="eqb">θ = sin<sup>−1</sup>(0.15) ≈ 8.63°</span>`},
+      {q:`The de Broglie wavelength of a body moving with speed <span class="eq">v</span> is <span class="eq">λ</span>. On its way, it loses some of its mass and gains twice the speed. Kinetic energy also increases to twice its initial value. What will be the new value of de Broglie wavelength?`,
+       s:`<span class="eqb">λ = <span class="frac"><span class="top">h</span><span class="bot">mv</span></span> , &nbsp; KE = <span class="frac"><span class="top">1</span><span class="bot">2</span></span>mv²</span>New speed <span class="eq">= 2v</span>, new <span class="eq">KE = 2 × ½mv² = mv²</span>. So <span class="eqb"><span class="frac"><span class="top">1</span><span class="bot">2</span></span>m′(2v)² = mv² &nbsp;⇒&nbsp; 2m′v² = mv² &nbsp;⇒&nbsp; m′ = <span class="frac"><span class="top">m</span><span class="bot">2</span></span></span><span class="eqb">λ′ = <span class="frac"><span class="top">h</span><span class="bot">m′ × 2v</span></span> = <span class="frac"><span class="top">h</span><span class="bot">(m/2)(2v)</span></span> = <span class="frac"><span class="top">h</span><span class="bot">mv</span></span> = λ</span>`
+      }
+    ]
+  },
+  {
+    title: "Section D · Q29–Q30 · Case Study (4 Marks each)",
+    type: "subjective",
+    marks: 4,
+    items: [
+      {q:`Case Study: Types of Lenses and their Combination. A convex lens is thicker at the centre and converges light; it has a real focus. A concave lens is thinner at the centre and diverges light; it has a virtual focus. When two thin lenses of focal lengths <span class="eq">f₁</span> and <span class="eq">f₂</span> are placed in contact: <span class="eq">1/f = 1/f₁ + 1/f₂</span>. In terms of power: <span class="eq">P = P₁ + P₂</span>.<br><br>(i) Two thin lenses in contact have combined focal length <span class="eq">80 cm</span>. If one lens has <span class="eq">f = 20 cm</span>, the focal length of the other is:<br>(a) <span class="eq">−26.7 cm</span> (b) <span class="eq">60 cm</span> (c) <span class="eq">80 cm</span> (d) <span class="eq">30 cm</span><br>(ii) A spherical air bubble embedded in glass behaves like a (a) converging lens (b) diverging lens (c) mirror (d) thin plane sheet of glass<br>(iii) Lens generally used in a magnifying glass is (a) single concave lens (b) single convex lens (c) combination of convex and concave lens (d) plano-concave lens<br>(iv) The magnification of an image by a convex lens is positive only when the object is placed (a) at <span class="eq">F</span> (b) between <span class="eq">F</span> and <span class="eq">2F</span> (c) at <span class="eq">2F</span> (d) between <span class="eq">F</span> and optical centre<br>OR: A convex lens of <span class="eq">20 cm</span> focal length forms a real image three times magnified. The distance of the object from the lens is (a) <span class="eq">13.33 cm</span> (b) <span class="eq">14 cm</span> (c) <span class="eq">26.66 cm</span> (d) <span class="eq">25 cm</span>`,
+       s:`(i) <span class="eqb"><span class="frac"><span class="top">1</span><span class="bot">f₂</span></span> = <span class="frac"><span class="top">1</span><span class="bot">f</span></span> − <span class="frac"><span class="top">1</span><span class="bot">f₁</span></span> = <span class="frac"><span class="top">1</span><span class="bot">80</span></span> − <span class="frac"><span class="top">1</span><span class="bot">20</span></span> = −<span class="frac"><span class="top">3</span><span class="bot">80</span></span> &nbsp;⇒&nbsp; f₂ = −26.7 cm</span>(ii) An air bubble in glass has <span class="eq">n<sub>bubble</sub> &lt; n<sub>glass</sub></span>, so it behaves as a <b>diverging lens</b>.<br>(iii) A <b>single convex lens</b>.<br>(iv) Positive magnification (erect, virtual image) occurs when the object is <b>between F and the optical centre</b>.<br>OR: <span class="eqb">m = <span class="frac"><span class="top">v</span><span class="bot">u</span></span> = −3 &nbsp;⇒&nbsp; v = −3u</span><span class="eqb"><span class="frac"><span class="top">1</span><span class="bot">v</span></span> − <span class="frac"><span class="top">1</span><span class="bot">u</span></span> = <span class="frac"><span class="top">1</span><span class="bot">f</span></span> &nbsp;⇒&nbsp; <span class="frac"><span class="top">1</span><span class="bot">−3u</span></span> − <span class="frac"><span class="top">1</span><span class="bot">u</span></span> = <span class="frac"><span class="top">1</span><span class="bot">20</span></span></span><span class="eqb"><span class="frac"><span class="top">−4</span><span class="bot">3u</span></span> = <span class="frac"><span class="top">1</span><span class="bot">20</span></span> &nbsp;⇒&nbsp; u = −<span class="frac"><span class="top">80</span><span class="bot">3</span></span> ≈ −26.66 cm</span>`},
+      {q:`Case Study: Transformer. A transformer increases or decreases alternating voltage based on mutual induction. It has primary and secondary coils wound on a laminated soft-iron core; laminations minimise eddy current loss. Types: step-up and step-down.<br><br>(i) What is the cause of heating in a transformer? (a) Eddy current (b) Direct current (c) Alternating current (d) Induced current<br>(ii) Which quantities do not change during transformer operation? (a) Power (b) Frequency (c) Voltage (d) Both (a) and (b)<br>(iii) A transformer has <span class="eq">150</span> turns in its primary and <span class="eq">1000</span> in secondary. If the primary is connected to <span class="eq">440 V</span> DC supply, what will be the induced voltage in secondary? (a) <span class="eq">10 V</span> (b) <span class="eq">3 V</span> (c) <span class="eq">5 V</span> (d) Zero<br>(iv) The ratio of secondary to primary turns in an ideal transformer is <span class="eq">4 : 5</span>. If power input is <span class="eq">P</span>, then the ratio of power output to power input is (a) <span class="eq">4 : 9</span> (b) <span class="eq">9 : 4</span> (c) <span class="eq">5 : 4</span> (d) <span class="eq">1 : 1</span><br>(v) A power transmission line feeds input power at <span class="eq">2300 V</span> to a step-down transformer with primary windings having <span class="eq">4000</span> turns. What should be the number of turns in the secondary to get output power at <span class="eq">230 V</span>? (a) <span class="eq">600</span> (b) <span class="eq">550</span> (c) <span class="eq">400</span> (d) <span class="eq">375</span>`,
+       s:`(i) <b>Eddy current</b> losses cause heating.<br>(ii) <b>Power and frequency</b> remain unchanged in an ideal transformer.<br>(iii) <b>Zero</b>: a transformer works only on AC, not DC.<br>(iv) <b>1:1</b>: in an ideal transformer, power output <span class="eq">=</span> power input.<br>(v) <span class="eqb"><span class="frac"><span class="top">N<sub>s</sub></span><span class="bot">N<sub>p</sub></span></span> = <span class="frac"><span class="top">V<sub>s</sub></span><span class="bot">V<sub>p</sub></span></span> &nbsp;⇒&nbsp; N<sub>s</sub> = 4000 × <span class="frac"><span class="top">230</span><span class="bot">2300</span></span> = 400 turns</span>`}
+    ]
+  },
+  {
+    title: "Section E · Q31–Q33 · Long Answer (5 Marks each)",
+    type: "subjective",
+    marks: 5,
+    items: [
+      {q:`(i) Draw graphs showing the variations of inductive reactance and capacitive reactance with frequency of applied AC source. (ii) Draw the phasor diagram for a series L-R-C circuit connected to an AC source. (iii) When an alternating voltage of <span class="eq">220 V</span> is applied across a device <span class="eq">X</span>, a current of <span class="eq">0.25 A</span> flows which lags behind the applied voltage in phase by <span class="eq">(π/2) rad</span>. If the same voltage is applied across another device <span class="eq">Y</span>, the same current flows but now it is in phase with the applied voltage. (a) Name the devices <span class="eq">X</span> and <span class="eq">Y</span>. (b) Calculate the current flowing in the circuit when the same voltage is applied across the series combination of <span class="eq">X</span> and <span class="eq">Y</span>.<br>OR<br>(i) A series L-C-R circuit is connected to an AC source. Using the phasor diagram, derive the expression for the impedance of the circuit. (ii) Plot a graph to show the variation of current with frequency of the AC source, explaining the nature of its variation for two different resistances <span class="eq">R₁</span> and <span class="eq">R₂ (R₁ &lt; R₂)</span> at resonance.`,
+       s:`(i) <span class="eqb">X<sub>L</sub> = ωL ∝ f</span> (straight line through origin); <span class="eqb">X<sub>C</sub> = <span class="frac"><span class="top">1</span><span class="bot">ωC</span></span> ∝ <span class="frac"><span class="top">1</span><span class="bot">f</span></span></span> (hyperbola).<br>(ii) Phasor diagram: <span class="eq">V<sub>R</sub></span> along <span class="eq">I</span>, <span class="eq">V<sub>L</sub></span> leading <span class="eq">I</span> by <span class="eq">90°</span>, <span class="eq">V<sub>C</sub></span> lagging <span class="eq">I</span> by <span class="eq">90°</span>; resultant <span class="eq">V</span>.<br>(iii)(a) <span class="eq">X</span> is a <b>pure inductor</b> (current lags by <span class="eq">π/2</span>); <span class="eq">Y</span> is a <b>pure resistor</b> (current in phase).<br><span class="eqb">X<sub>L</sub> = <span class="frac"><span class="top">V</span><span class="bot">I</span></span> = <span class="frac"><span class="top">220</span><span class="bot">0.25</span></span> = 880 Ω , &nbsp; R = 880 Ω</span>(b) In series: <span class="eqb">Z = <span class="sq"><span>R² + X<sub>L</sub>²</span></span> = 880√2 Ω</span><span class="eqb">I = <span class="frac"><span class="top">220</span><span class="bot">880√2</span></span> ≈ 0.177 A</span><br>OR: (i) <span class="eqb">Z = <span class="sq"><span>R² + (X<sub>L</sub> − X<sub>C</sub>)²</span></span></span>Resonance: <span class="eq">f<sub>r</sub> = 1/(2π√(LC))</span>. (ii) <span class="eq">I–f</span> graph peaks at <span class="eq">f<sub>r</sub></span>; smaller <span class="eq">R</span> gives sharper, taller peak (<span class="eq">R₁ &lt; R₂</span> → higher peak for <span class="eq">R₁</span>).`},
+      {q:`Find the electric field at an axial point and at an equatorial point due to an electric dipole.`,
+       s:`<b>Axial point:</b> <span class="eqb">E<sub>+</sub> = <span class="frac"><span class="top">kq</span><span class="bot">(r − a)²</span></span> , &nbsp; E<sub>−</sub> = <span class="frac"><span class="top">kq</span><span class="bot">(r + a)²</span></span></span><span class="eqb">E<sub>axial</sub> = kq[<span class="frac"><span class="top">1</span><span class="bot">(r − a)²</span></span> − <span class="frac"><span class="top">1</span><span class="bot">(r + a)²</span></span>] = <span class="frac"><span class="top">4kqar</span><span class="bot">(r² − a²)²</span></span> = <span class="frac"><span class="top">2kp</span><span class="bot">(r² − a²)²</span></span></span>For short dipole <span class="eq">(r ≫ a)</span>: <span class="eq">E<sub>axial</sub> = 2kp/r³</span> along <span class="eq">p</span>.<br><b>Equatorial point:</b> <span class="eqb">E = <span class="frac"><span class="top">2kq</span><span class="bot">r² + a²</span></span> · <span class="frac"><span class="top">a</span><span class="bot"><span class="sq"><span>r² + a²</span></span></span></span> = <span class="frac"><span class="top">kp</span><span class="bot">(r² + a²)<sup>3/2</sup></span></span></span>For short dipole: <span class="eq">E<sub>eq</sub> = kp/r³</span> opposite to <span class="eq">p</span>.`},
+      {q:`(i) Explain the term drift velocity of electrons in a conductor. Hence obtain the expression for the current through a conductor in terms of drift velocity. (ii) Two cells of emfs <span class="eq">E₁</span> and <span class="eq">E₂</span> and internal resistances <span class="eq">r₁</span> and <span class="eq">r₂</span> respectively are connected in parallel. Deduce the expression for (a) equivalent emf, (b) equivalent internal resistance, (c) potential difference between the points <span class="eq">A</span> and <span class="eq">B</span>.<br>OR<br>(i) State the two Kirchhoff's rules used in the analysis of electric circuits and explain them. (ii) Derive the equation of the balanced state in a Wheatstone bridge using Kirchhoff's laws.`,
+       s:`(i) Drift velocity <span class="eq">v<sub>d</sub></span> is the average velocity acquired by free electrons in the direction opposite to the applied electric field.<br><span class="eqb">I = neAv<sub>d</sub></span>Since <span class="eq">v<sub>d</sub> = eEτ/m</span> and <span class="eq">E = V/l</span>: <span class="eqb">I = neA · <span class="frac"><span class="top">eEτ</span><span class="bot">m</span></span> = <span class="frac"><span class="top">ne²Aτ</span><span class="bot">m</span></span> · <span class="frac"><span class="top">V</span><span class="bot">l</span></span></span><br>(ii) For parallel cells: <span class="eqb">I = I₁ + I₂ , &nbsp; V = E₁ − I₁r₁ = E₂ − I₂r₂</span><span class="eqb">(a) E<sub>eq</sub> = <span class="frac"><span class="top">E₁r₂ + E₂r₁</span><span class="bot">r₁ + r₂</span></span></span><span class="eqb">(b) r<sub>eq</sub> = <span class="frac"><span class="top">r₁r₂</span><span class="bot">r₁ + r₂</span></span></span><span class="eqb">(c) V<sub>AB</sub> = E<sub>eq</sub> − I r<sub>eq</sub></span><br>OR: (i) Junction rule (conservation of charge): sum of currents entering <span class="eq">=</span> sum leaving. Loop rule (conservation of energy): sum of potential differences around a closed loop <span class="eq">= 0</span>.<br>(ii) Wheatstone bridge at balance (no current through galvanometer): <span class="eqb"><span class="frac"><span class="top">P</span><span class="bot">Q</span></span> = <span class="frac"><span class="top">R</span><span class="bot">S</span></span></span>`}
+    ]
+  }
+];
+
+/* ============================================================
+   RENDERING
+   ============================================================ */
+const TABS=[['m','MCQ'],['t2','2 Mark'],['t3','3 Mark'],['t5','5 Mark'],['c','Case Study']];
+const detail=document.getElementById('detail'),qbody=document.getElementById('qbody'),qtabs=document.getElementById('qtabs');
+let cur=0,tab='m';
+let mockState={answered:0,correct:0,open:false};
+
+function drawMock(){
+  qtabs.innerHTML='';
+  let html='<div class="mock-meta">Sample Question Paper – 02 · Physics · Max Marks: 70 · Time: 3 Hrs</div>';
+  MOCK_SECTIONS.forEach((sec,si)=>{
+    html+='<div class="mock-sec">'+sec.title+'</div>';
+    sec.items.forEach((item,ii)=>{
+      if(sec.type==='mcq'){
+        const qn = si===0 ? ii+1 : 12+ii+1;
+        html+='<div class="mock-q" data-q="'+si+'-'+ii+'"><b>Q'+qn+'.</b> '+item.q+
+          item.o.map((t,j)=>'<button class="opt" data-i="'+si+'-'+ii+'" data-j="'+j+'">('+'abcd'[j]+') '+t+'</button>').join('')+
+          '<button class="solbtn" data-sol="'+si+'-'+ii+'">Show solution</button><div class="sol" hidden>'+item.s+'</div>'+
+          '</div>';
+      } else {
+        const qnum = sec.title.includes('Section B')? (17+ii) :
+                     sec.title.includes('Section C')? (22+ii) :
+                     sec.title.includes('Section D')? (29+ii) :
+                     (31+ii);
+        html+='<div class="mock-q"><b>Q'+qnum+'. ['+sec.marks+' marks]</b> '+item.q+
+          '<div class="space"></div><button class="solbtn">Show solution</button><div class="sol" hidden>'+item.s+'</div>'+
+          '</div>';
+      }
+    });
+  });
+  html+='<div class="mock-score" id="mockScore"></div>';
+  qbody.innerHTML=html;
+  mockState={answered:0,correct:0,open:true};
+}
+
+function drawQ(){
+  if(mockState.open){drawMock();return;}
+  const d=Q[cur];let o='';
+  const sol=(k,i)=>d.s&&d.s[k]&&d.s[k][i]
+    ?'<button class="solbtn">Show solution</button><div class="sol" hidden>'+d.s[k][i]+'</div>':'';
+  if(tab==='m'){
+    d.m.forEach((q,i)=>{
+      o+='<div class="qcard"><b>Q'+(i+1)+'.</b> '+q[0]+
+        q[1].map((t,j)=>'<button class="opt" data-i="'+i+'" data-j="'+j+'">('+'abcd'[j]+') '+t+'</button>').join('')+
+        '</div>';
+    });
+  } else if(tab==='c'){
+    o='<div class="qcard case"><p>'+d.c[0]+'</p>'+
+      d.c[1].map((q,i)=>'<div><b>('+'abcde'[i]+')</b> '+q+'<div class="space"></div></div>').join('')+
+      '</div>';
+  } else {
+    const n={t2:2,t3:3,t5:5}[tab];
+    o=d[tab].map((q,i)=>'<div class="qcard"><b>Q'+(i+1)+'. ['+n+' marks]</b> '+q+
+      '<div class="space"></div>'+sol(tab,i)+'</div>').join('');
+  }
+  qbody.innerHTML=o;
+  qtabs.innerHTML=TABS.map(t=>'<button class="qtab'+(t[0]===tab?' on':'')+'" data-t="'+t[0]+'">'+t[1]+'</button>').join('');
+}
+
+qtabs.addEventListener('click',e=>{
+  const t=e.target.dataset.t;
+  if(t){tab=t;mockState.open=false;drawQ();}
+});
+
+qbody.addEventListener('click',e=>{
+  const sb=e.target.closest('.solbtn');
+  if(sb){
+    const s=sb.nextElementSibling;
+    s.hidden=!s.hidden;
+    sb.textContent=s.hidden?'Show solution':'Hide solution';
+    return;
+  }
+  const mq=e.target.closest('.mock-q');
+  if(mq){
+    const b=e.target.closest('.opt');
+    if(!b)return;
+    if(mq.querySelector('.opt.ok')||mq.querySelector('.opt.bad'))return;
+    const key=b.dataset.i;
+    const [si,ii]=key.split('-').map(Number);
+    const item=MOCK_SECTIONS[si].items[ii];
+    const j=+b.dataset.j,a=item.a;
+    mq.querySelectorAll('.opt').forEach(x=>{x.classList.remove('ok','bad');});
+    b.classList.add(j===a?'ok':'bad');
+    if(j!==a)mq.querySelector('[data-j="'+a+'"]').classList.add('ok');
+    mockState.answered++;
+    if(j===a)mockState.correct++;
+    const totalMCQ=16;
+    if(mockState.answered===totalMCQ){
+      const sc=document.getElementById('mockScore');
+      sc.style.display='block';
+      sc.textContent='MCQ Score: '+mockState.correct+' / '+totalMCQ+
+        '  ('+Math.round(mockState.correct/totalMCQ*100)+'%)';
+    }
+    return;
+  }
+  const b=e.target.closest('.opt');
+  if(!b)return;
+  const i=+b.dataset.i,j=+b.dataset.j,a=Q[cur].m[i][2];
+  b.parentElement.querySelectorAll('.opt').forEach(x=>{x.classList.remove('ok','bad');});
+  b.classList.add(j===a?'ok':'bad');
+  if(j!==a)b.parentElement.querySelector('[data-j="'+a+'"]').classList.add('ok');
+});
+
+function route(){
+  const mock=/^#mock-test$/.test(location.hash);
+  const m=/^#ph-12-(\d+)$/.exec(location.hash);
+  const open=mock||(m&&Q[m[1]-1]);
+  detail.hidden=!open;
+  document.querySelector('.toolbar').hidden=!!open;
+  set.hidden=!!open;
+  if(mock){
+    document.getElementById('dTitle').textContent='Full Mock Test · Sample Paper 02 (70 Marks)';
+    mockState.open=true;
+    drawQ();
+    window.scrollTo(0,0);
+  } else if(open){
+    cur=m[1]-1;
+    tab='m';
+    mockState.open=false;
+    document.getElementById('dTitle').textContent=
+      'Chapter '+m[1]+' · '+set.querySelectorAll('.chapter')[cur].querySelector('strong').textContent;
+    drawQ();
+    window.scrollTo(0,0);
+  } else {
+    empty.style.display='none';
+    filterChapters();
+  }
+}
+document.getElementById('back').onclick=()=>{location.hash='';};
+window.addEventListener('hashchange',route);
+route();
+
+/* ================= BACKGROUND PARTICLE NETWORK ================= */
+(function(){
+  const canvas = document.getElementById('bg');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let W = 0, H = 0, pts = [];
+
+  function build(){
+    W = canvas.width  = Math.floor(innerWidth  * dpr);
+    H = canvas.height = Math.floor(innerHeight * dpr);
+    canvas.style.width  = innerWidth  + 'px';
+    canvas.style.height = innerHeight + 'px';
+
+    const count = Math.round(Math.min(80, Math.max(26, innerWidth / 18)));
+    pts = Array.from({ length: count }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      vx: (Math.random() - .5) * .28 * dpr,
+      vy: (Math.random() - .5) * .28 * dpr,
+      r: (Math.random() * 1.5 + .6) * dpr
+    }));
+  }
+
+  const LINK = 132;
+
+  function frame(){
+    ctx.clearRect(0, 0, W, H);
+
+    for (let i = 0; i < pts.length; i++){
+      const p = pts[i];
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(141,244,223,.55)';
+      ctx.fill();
+
+      for (let j = i + 1; j < pts.length; j++){
+        const q = pts[j];
+        const dx = p.x - q.x, dy = p.y - q.y;
+        const d = Math.hypot(dx, dy);
+        const max = LINK * dpr;
+        if (d < max){
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = 'rgba(22,214,194,' + (0.16 * (1 - d / max)).toFixed(3) + ')';
+          ctx.lineWidth = dpr * .7;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  build();
+  window.addEventListener('resize', build);
+
+  if (!reduce) requestAnimationFrame(frame);
+})();
+</script>
+</body>
+  </html>
